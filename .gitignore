@@ -1,0 +1,10 @@
+# LibreOffice lock files
+.~lock.*#
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS junk
+.DS_Store
+Thumbs.db
