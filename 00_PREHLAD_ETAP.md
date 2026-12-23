@@ -13,8 +13,8 @@
 | :---------: | :----------------------------------------------------------------------------------------------- | :---------: | :---------------------------------------: | :--------------------------------------------------------------------------------------------------------------------- |
 | **Etapa 1** | Úvod + Bod 1 (dáta, kódovanie, CPLOT)                                                            |  ±10 + 1 b  |               **`hotovo`**                | `01_Data_Kodovanie_CPLOT.md`, `grafy/01_cplot.png`, hárok `1_Data_a_CPLOT` (opravené `O18 = 64`, `P18 = 4,776646`)     |
 | **Etapa 2** | Body 2, 3, 4, 5 (MNŠ, redukcia, hierarchickosť, rovnice)                                         |     6 b     |               **`hotovo`**                | `02_MNS_Redukcia_Rovnice.md`, hárok `2_MNS_Plny_a_Redukovany` (všetky 3 opravy skontrolované ✅)                       |
-| **Etapa 3** | Body 6, 7, 8 ($R^2$, porovnanie $R^2_{\text{adj}}$, PRESS a $R^2_{\text{pred}}$)                 |     6 b     | **`hotovo`** *(doplniť hárok `3_Kvalita_R2_PRESS`)* | `03_Kvalita_Modelu_R2_PRESS.md`, `grafy/03_porovnanie_R2.png`, `scripts/03_r2_adj_pred.py`                            |
-| **Etapa 4** | Body 9, 10, 11 (celkový $F$-test, Lack of Fit, test krivosti)                                    |     9 b     |              **`spracovať`**              | Vrátane $H_0/H_1$, kritickej oblasti, $p$-hodnoty, grafov a interpretácie                                              |
+| **Etapa 3** | Body 6, 7, 8 ($R^2$, porovnanie $R^2_{\text{adj}}$, PRESS a $R^2_{\text{pred}}$)                 |     6 b     |               **`hotovo`**                | `03_Kvalita_Modelu_R2_PRESS.md`, hárok `3_Kvalita_R2_PRESS` (skontrolované ✅)                                         |
+| **Etapa 4** | Body 9, 10, 11 (celkový $F$-test, Lack of Fit, test krivosti)                                    |     9 b     | **`hotovo`** *(doplniť hárok `4_ANOVA_LOF_Krivost`)* | `04_ANOVA_LackOfFit_Krivost.md`, `grafy/04_F_testy_graficke_riesenie.png`, `scripts/04_anova_lof_curvature.py`         |
 | **Etapa 5** | Body 12, 13, 14, 15 (rezíduá + testy, $t$-test faktora, $F$-test príspevku, $t$-test interakcie) |    11 b     |              **`spracovať`**              | Normalita (Q-Q + Shapiro-Wilk), homoskedasticita, nezávislosť + kompletné testy hypotéz                                |
 | **Etapa 6** | Body 16, 17 (grafy hlavných efektov a interakcií + interpretácia)                                |     5 b     |              **`spracovať`**              | Main effect plots + všetky párové interaction plots                                                                    |
 | **Etapa 7** | Body 18, 19, 20, 21 (predikcia, kontrolné meranie, optimalizácia, porovnanie SW)                 |    12 b     |              **`spracovať`**              | Použijeme odložených `142` kontrolných meraní (`data/03_kontrolne_merania_142.csv`) a krížovú kontrolu Calc vs. Python |
@@ -34,9 +34,9 @@
 | **6** | Index determinácie $R^2$ + slovná interpretácia | 2 b | `hotovo` |
 | **7** | Porovnanie $R^2_{\text{adj}}$ (plný vs. redukovaný model) + interpretácia | 2 b | `hotovo` |
 | **8** | Predikčná kvalita modelu (PRESS, $R^2_{\text{pred}}$) + interpretácia | 2 b | `hotovo` |
-| **9** | Celkový $F$-test významnosti modelu *(kompletný postup)* | 3 b | `spracovať` |
-| **10** | Test Lack of Fit *(kompletný postup)* | 3 b | `spracovať` |
-| **11** | Test krivosti *(kompletný postup)* | 3 b | `spracovať` |
+| **9** | Celkový $F$-test významnosti modelu *(kompletný postup)* | 3 b | `hotovo` |
+| **10** | Test Lack of Fit *(kompletný postup)* | 3 b | `hotovo` |
+| **11** | Test krivosti *(kompletný postup)* | 3 b | `hotovo` |
 | **12** | Grafická analýza rezíduí + testy normality / predpokladov | 2 b | `spracovať` |
 | **13** | $t$-test nulovosti regresného koeficientu vybraného faktora | 3 b | `spracovať` |
 | **14** | $F$-test dodatočného príspevku vybraného faktora | 3 b | `spracovať` |
@@ -52,10 +52,8 @@
 
 ## Aktuálne na rade (ďalší krok)
 
-1. Doplniť hárok **`3_Kvalita_R2_PRESS`** v `DoE_PLA_Roughness.ods` podľa návodu v `03_Kvalita_Modelu_R2_PRESS.md`.
-2. Prejsť na **Etapu 4** (Body 9, 10, 11: celkový $F$-test, test Lack of Fit a test krivosti).
-
-*(Pozn.: Všetky 3 predošlé opravy na hárku `2_MNS_Plny_a_Redukovany` — `A2:A65` = samé `1` / `S15 = 4,776646`, `L28/L30` aj `C68 = t₃` — sú už opravené a overené.)*
+1. Doplniť hárok **`4_ANOVA_LOF_Krivost`** v `DoE_PLA_Roughness.ods` podľa návodu v `04_ANOVA_LackOfFit_Krivost.md`.
+2. Prejsť na **Etapu 5** (Body 12, 13, 14, 15: rezíduá + testy, $t$-test faktora, $F$-test dodatočného príspevku a $t$-test interakcie).
 
 ---
 
