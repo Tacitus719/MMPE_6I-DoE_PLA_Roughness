@@ -30,7 +30,7 @@ Aktepe, E., & Ergün, U. (2026). *FDM 3D Printing Dataset: Printer Type, Materia
 | **Etapa 2** | Body 2–5 (MNŠ, redukcia, hierarchickosť, rovnice) | [02_MNS_Redukcia_Rovnice.md](02_MNS_Redukcia_Rovnice.md) | `hotovo` |
 | **Etapa 3** | Body 6–8 ($R^2$, $R^2_{\text{adj}}$, PRESS, $R^2_{\text{pred}}$) | [03_Kvalita_Modelu_R2_PRESS.md](03_Kvalita_Modelu_R2_PRESS.md) | `hotovo` |
 | **Etapa 4** | Body 9–11 (celkový $F$-test, Lack of Fit, test krivosti) | [04_ANOVA_LackOfFit_Krivost.md](04_ANOVA_LackOfFit_Krivost.md) | `hotovo` |
-| **Etapa 5** | Body 12–15 (rezíduá + testy, $t$-testy, čiastočný $F$-test) | — | `spracovať` |
+| **Etapa 5** | Body 12–15 (rezíduá + testy, $t$-testy, čiastočný $F$-test) | [05_Rezidua_a_Testy_Hypotez.md](05_Rezidua_a_Testy_Hypotez.md) | `hotovo` |
 | **Etapa 6** | Body 16–17 (grafy hlavných efektov a interakcií) | — | `spracovať` |
 | **Etapa 7** | Body 18–21 (predikcia, validácia 1:1, optimalizácia, SW) | — | `spracovať` |
 

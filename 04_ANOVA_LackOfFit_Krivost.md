@@ -162,21 +162,21 @@ $$SS_{CPQ} = \frac{n_F \cdot n_C \cdot (\bar{y}_F - \bar{y}_C)^2}{n_F + n_C}, \q
 Vytvor nový hárok **`4_ANOVA_LOF_Krivost`**:
 
 ### Časť A — Bod 9: Celkový $F$-test (`A1:G5`)
-| Riadok | `A` | `B` (`df`) | `C` (`SS`) | `D` (`MS`) | `E` (`F₀`) | `F` (`F_kv`) | `G` (`p-hodnota`) |
-| :---: | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| **1** | `Zdroj` | `df` | `SS` | `MS` | `F₀` | `F_kv (α=0,05)` | `p-hodnota` |
-| **2** | `Model` | `4` | `=$'3_Kvalita_R2_PRESS'.K5` | `=C2/B2` | `=D2/D3` | `=F.INV(0,95;B2;B3)` | `=F.DIST.RT(E2;B2;B3)` |
-| **3** | `Chyba` | `=$'3_Kvalita_R2_PRESS'.K4` | `=$'3_Kvalita_R2_PRESS'.K6` | `=C3/B3` | | | |
-| **4** | `Celkovo` | `=B2+B3` | `=C2+C3` | | | | |
+| Riadok | `A`       |         `B` (`df`)          | `C` (`SS`)                  | `D` (`MS`) | `E` (`F₀`) | `F` (`F_kv`)         | `G` (`p-hodnota`)      |
+| :----: | :-------- | :-------------------------: | :-------------------------- | :--------- | :--------- | :------------------- | :--------------------- |
+| **1**  | `Zdroj`   |            `df`             | `SS`                        | `MS`       | `F₀`       | `F_kv (α=0,05)`      | `p-hodnota`            |
+| **2**  | `Model`   |             `4`             | `=$'3_Kvalita_R2_PRESS'.K5` | `=C2/B2`   | `=D2/D3`   | `=F.INV(0,95;B2;B3)` | `=F.DIST.RT(E2;B2;B3)` |
+| **3**  | `Chyba`   | `=$'3_Kvalita_R2_PRESS'.K4` | `=$'3_Kvalita_R2_PRESS'.K6` | `=C3/B3`   |            |                      |                        |
+| **4**  | `Celkovo` |          `=B2+B3`           | `=C2+C3`                    |            |            |                      |                        |
 
 *(Kontrola: `E2 = 195,8763`, `F2 = 2,5279`, `G2 = 2,45E-33`.)*
 
 ### Časť B — Tabuľka Pure Error (`A8:F18`)
 * Hlavička **`A8:F8`**: `Bod`, `t₁`, `t₂`, `t₃`, `nᵢ`, `SS_PE,i` *(plus `G8`: `dfᵢ`)*
-* Do `A9:D17` vlož 8 rohov + `CP` (odkazom na `1_Data_a_CPLOT!K9:N17`).
-* **`E9`** (`nᵢ`): `='1_Data_a_CPLOT'!O9` (potiahni po `E17`).
+* Do bunky **`A9`** napíš `=$'1_Data_a_CPLOT'.K9`, potiahni doprava po **`D9`** a potom dole po **`D17`** *(v LibreOffice Calc je oddeľovačom hárku bodka `.`, nie `!`)*.
+* **`E9`** (`nᵢ`): `=$'1_Data_a_CPLOT'.O9` (potiahni po `E17`).
 * **`F9`** (`SS_PE,i`):  
-  `=SUMPRODUCT((data_t1=B9)*(data_t2=C9)*(data_t3=D9)*(data_y-'1_Data_a_CPLOT'!P9)^2)`  
+	  `=SUMPRODUCT((data_t1=B9)*(data_t2=C9)*(data_t3=D9)*(data_y-$'1_Data_a_CPLOT'.P9)^2)`  
   *(potiahni po `F17` — elegantný vzorec bez nutnosti pomocných tabuliek!)*
 * **`G9`** (`dfᵢ`): `=E9-1` (potiahni po `G17`).
 * Riadok **`18`** (`Spolu`): `E18 = SUM(E9:E17)` (`71`), **`F18 = SUM(F9:F17)` (`26,615281`)**, **`G18 = SUM(G9:G17)` (`62`)**.
@@ -189,7 +189,7 @@ Vytvor nový hárok **`4_ANOVA_LOF_Krivost`**:
 * **`A29`**: `Krivosť (CPQ)`
 * **`B29`** (`df`): `1`
 * **`C29`** (`SS_CPQ`):  
-  `=(64*7*('1_Data_a_CPLOT'!P18-'1_Data_a_CPLOT'!P17)^2)/(64+7)` $\rightarrow$ **`0,072922`**
+  `=(64*7*($'1_Data_a_CPLOT'.P18-$'1_Data_a_CPLOT'.P17)^2)/(64+7)` $\rightarrow$ **`0,072922`**
 * **`D29`** (`MS_CPQ`): `=C29/B29`
 * **`E29`** (`F₀`): `=D29/(F18/G18)` $\rightarrow$ **`0,169872`**
 * **`F29`** (`F_kv`): `=F.INV(0,95;1;G18)` $\rightarrow$ **`3,995887`**
