@@ -160,3 +160,9 @@ $$t(b_{13}) = \frac{\hat{b}_{13}}{SE(\hat{b}_{13})} \sim t(59)$$
    * `Bod 14 (F₀ príspevku t₂)`: `SSR(s t₂) = $'4_ANOVA_LOF_Krivost'.C2` (`342,7667`), `SSR(bez t₂)` cez `=INDEX(LINEST(yRa_full; X_bez_t2; 1; 1); 5; 1)` (`340,4079`), `ΔSSR = 2,3588`, `F₀ = ΔSSR / MS_E` (`5,3918`), `F_kv = F.INV(0,95;1;59)` (`4,0040`), `p = F.DIST.RT(F₀;1;59)` (`0,0237`).
    * `Bod 15 (b₁₃)`: priamo odkaz na bunky `L15:L23` z `$'2_MNS_Plny_a_Redukovany'` (`t₀ = 3,0529`, `p = 0,0034`, `95% IS = (0,0870; 0,4178)`).
 3. Vlož pod tabuľky oba obrázky: `grafy/05_diagnostika_rezidui.png` a `grafy/05_testy_t_F_b2_b13.png` (Calc sám nemá Shapiro-Wilk, Anderson-Darling ani Q-Q plot — preto sa do práce prikladajú z Pythonu / Minitabu rovnako ako vo vzorovom príklade!).
+
+### Stav kontroly v `DoE_PLA_Roughness.ods` (`5_Rezidua_a_Testy`)
+* `A1:E65` (rezíduá + `srez`), `G1:I11` (Body 13 a 15), matica `L1:N65` (`t₁, t₃, t₁₃`) aj `H16:H19`, `H21`, `H23` sú **100 % správne** (`H17 = 340,407910`, `H18 = 2,358784`).
+* Po pauze ešte opraviť 2 bunky v Bode 14:
+  * **`H20`** (`F₀`): zmeniť na **`=H18/H19`** $\rightarrow$ `5,391772` (= `H23`)
+  * **`H22`** (`P-hodnota`): zmeniť na **`=F.DIST.RT(H20;1;cons_df_red)`** $\rightarrow$ `0,023703`

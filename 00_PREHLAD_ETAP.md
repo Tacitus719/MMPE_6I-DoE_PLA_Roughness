@@ -15,7 +15,7 @@
 | **Etapa 2** | Body 2, 3, 4, 5 (MNŠ, redukcia, hierarchickosť, rovnice)                                         |     6 b     |               **`hotovo`**                | `02_MNS_Redukcia_Rovnice.md`, hárok `2_MNS_Plny_a_Redukovany` (všetky 3 opravy skontrolované ✅)                       |
 | **Etapa 3** | Body 6, 7, 8 ($R^2$, porovnanie $R^2_{\text{adj}}$, PRESS a $R^2_{\text{pred}}$)                 |     6 b     |               **`hotovo`**                | `03_Kvalita_Modelu_R2_PRESS.md`, hárok `3_Kvalita_R2_PRESS` (skontrolované ✅)                                         |
 | **Etapa 4** | Body 9, 10, 11 (celkový $F$-test, Lack of Fit, test krivosti)                                    |     9 b     | **`hotovo`** *(doplniť hárok `4_ANOVA_LOF_Krivost`)* | `04_ANOVA_LackOfFit_Krivost.md`, `grafy/04_F_testy_graficke_riesenie.png`, `scripts/04_anova_lof_curvature.py`         |
-| **Etapa 5** | Body 12, 13, 14, 15 (rezíduá + testy, $t$-test faktora, $F$-test príspevku, $t$-test interakcie) |    11 b     | **`hotovo`** *(doplniť hárok `5_Rezidua_a_Testy`)* | `05_Rezidua_a_Testy_Hypotez.md`, `grafy/05_diagnostika_rezidui.png`, `grafy/05_testy_t_F_b2_b13.png`                 |
+| **Etapa 5** | Body 12, 13, 14, 15 (rezíduá + testy, $t$-test faktora, $F$-test príspevku, $t$-test interakcie) |    11 b     | **`hotovo`** *(2 bunky na doladenie v `5_Rezidua_a_Testy`)* | `05_Rezidua_a_Testy_Hypotez.md`, hárok `5_Rezidua_a_Testy` (`A1:E65`, `G1:I11`, `L:N`, `H16:H19` ✅; opraviť `H20`, `H22`) |
 | **Etapa 6** | Body 16, 17 (grafy hlavných efektov a interakcií + interpretácia)                                |     5 b     |              **`spracovať`**              | Main effect plots + všetky párové interaction plots                                                                    |
 | **Etapa 7** | Body 18, 19, 20, 21 (predikcia, kontrolné meranie, optimalizácia, porovnanie SW)                 |    12 b     |              **`spracovať`**              | Použijeme odložených `142` kontrolných meraní (`data/03_kontrolne_merania_142.csv`) a krížovú kontrolu Calc vs. Python |
 
@@ -50,10 +50,13 @@
 
 ---
 
-## Aktuálne na rade (ďalší krok)
+## Aktuálne na rade (po pauze)
 
-1. Na hárku **`4_ANOVA_LOF_Krivost`** dokončiť `G9:G17` (`=E9-1`), `E2:G2`, Časť C a Časť D (viď `04_ANOVA_LackOfFit_Krivost.md`) a doplniť hárok **`5_Rezidua_a_Testy`** (viď `05_Rezidua_a_Testy_Hypotez.md`).
-2. Prejsť na **Etapu 6** (Body 16 a 17: grafy hlavných efektov *main effect plots* a grafy interakcií *interaction plots*).
+1. Na hárku **`5_Rezidua_a_Testy`** opraviť 2 bunky v Bode 14:
+   * **`H20`** (`F₀`): **`=H18/H19`** $\rightarrow$ `5,391772`
+   * **`H22`** (`P-hodnota`): **`=F.DIST.RT(H20;1;cons_df_red)`** $\rightarrow$ `0,023703`
+2. Na hárku **`4_ANOVA_LOF_Krivost`** doplniť `E2:G2` (Bod 9) a Časti C + D (Body 10 a 11) podľa `04_ANOVA_LackOfFit_Krivost.md`.
+3. Prejsť na **Etapu 6** (Body 16 a 17: grafy hlavných efektov *main effect plots* a grafy interakcií *interaction plots*).
 
 ---
 
