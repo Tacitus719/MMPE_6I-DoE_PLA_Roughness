@@ -1,0 +1,47 @@
+Python 3.10.0 (tags/v3.10.0:b494f59, Oct  4 2021, 19:00:18) [MSC v.1929 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license()" for more information.
+
+= RESTART: C:\Users\Toohd\Desktop\DOE-MMPVE\GitHub\MMPE_6I-DoE_PLA_Roughness-Toohd1-body16-17\scripts\08_porovnanie_softverov.py
+
+ETAPA 8 – BOD 21: CALC vs PYTHON
+Tolerancia: 1e-6
+Udaje: trening n=64; kontrola n=142
+Ukazovatel                   Calc (.ods)          Python   Abs. rozdiel  Stav
+--------------------------------------------------------------------------------
+Plny b0                      4.776645833     4.776645833      1.776e-15  ZHODA
+Plny b1                      2.218177083     2.218177083      2.665e-15  ZHODA
+Plny b2                      0.191979167     0.191979167      3.608e-16  ZHODA
+Plny b3                      0.578666667     0.578666667      1.110e-16  ZHODA
+Plny b12                    -0.132572917    -0.132572917      6.939e-16  ZHODA
+Plny b13                     0.252406250     0.252406250      5.551e-17  ZHODA
+Plny b23                    -0.003291667    -0.003291667      2.082e-16  ZHODA
+Plny b123                   -0.074677083    -0.074677083      1.110e-16  ZHODA
+Reduk. b0                    4.776645833     4.776645833      1.776e-15  ZHODA
+Reduk. b1                    2.218177083     2.218177083      2.665e-15  ZHODA
+Reduk. b2                    0.191979167     0.191979167      1.943e-16  ZHODA
+Reduk. b3                    0.578666667     0.578666667      2.220e-16  ZHODA
+Reduk. b13                   0.252406250     0.252406250      5.551e-17  ZHODA
+Plny R2                      0.933992816     0.933992816      1.110e-16  ZHODA
+Reduk. R2                    0.929970770     0.929970770      1.110e-16  ZHODA
+Reduk. adj. R2               0.925223026     0.925223026      4.441e-16  ZHODA
+Reduk. PRESS                30.371384676    30.371384676      2.842e-14  ZHODA
+Reduk. pred. R2              0.917598470     0.917598470      1.110e-16  ZHODA
+ANOVA F                    195.876334666   195.876334666      5.969e-13  ZHODA
+ANOVA p                      0.000000000     0.000000000      5.850e-47  ZHODA
+Predikcia 18                 3.829796007     3.829796007      7.105e-15  ZHODA
+Kalibr. sklon                1.069459025     1.069459025      2.220e-16  ZHODA
+Kalibr. konst.              -0.216497721    -0.216497721      4.163e-15  ZHODA
+Kalibr. R2                   0.847167934     0.847167934      2.220e-16  ZHODA
+Minimum Ra                   2.040229167     2.040229167      9.446e-13  ZHODA
+Ciel vyska vrstvy            0.112436334     0.112436334      1.527e-16  ZHODA
+
+DOPLNKOVA VALIDACIA (Python):
+MAE = 0.626438 um
+RMSE = 0.798591 um
+Val. R2 = 0.840251
+Kalibracny sklon = 1.069459
+Kalibracna konstanta = -0.216498
+Minimum = 2.040229 um pri kodovanych (-1, -1, -1)
+Ciel Ra=3 um: vyska vrstvy = 0.112436 mm
+
+VYSLEDOK: VSETKY POROVNANE HODNOTY SA ZHODUJU
