@@ -1,77 +1,253 @@
-# DoE — Drsnosť povrchu pri FDM 3D tlači PLA+ (`MMPE_6I`)
 
-Semestrálna práca z predmetu **MMPVE_2026** (Plánovaný experiment typu $2^3$ s centrovými a kontrolnými bodmi) vypracovaná paralelne v **LibreOffice Calc** a **Python (NumPy / SciPy / Matplotlib)**.
+# DoE – Drsnosť povrchu pri FDM 3D tlači PLA+
 
-## Cieľ a použité dáta
+Semestrálna práca z predmetu **MMPVE 2026**.
 
-Skúmame vplyv troch procesných parametrov FDM 3D tlače materiálu **PLA+** (tlačiareň `closed`) na priemernú drsnosť povrchu **$R_a$ ($\mu\text{m}$)**:
+V práci sme skúmali, ako nastavenie parametrov FDM 3D tlače materiálu PLA+ ovplyvňuje drsnosť vytlačeného povrchu.
 
-| Faktor | Názov | Jednotka | Dolná ($-1$) | Stred ($0$) | Horná ($+1$) |
-| :---: | :--- | :---: | :---: | :---: | :---: |
-| $x_1$ ($t_1$) | Výška vrstvy (`Layer Thickness`) | `mm` | `0,1` | `0,2` | `0,3` |
-| $x_2$ ($t_2$) | Hustota výplne (`Infill Density`) | `%` | `20` | `50` | `80` |
-| $x_3$ ($t_3$) | Rýchlosť tlače (`Speed`) | `mm/s` | `30` | `50` | `70` |
+Na vyhodnotenie sme použili **faktoriálny plán 2³ s meraniami v centrálnom bode**, regresnú analýzu a štatistické testy.
 
-**Rozdelenie dát (`213` meraní):**
-* **`64`** meraní v rohoch kocky $2^3$ ($m = 8$ replikácií na roh) — odhad modelu (`data/01_faktory_2na3_64.csv`)
-* **`7`** centrových meraní $(0; 0; 0)$ — testy Lack of Fit a krivosti (`data/02_centrove_body_7.csv`)
-* **`142`** vnútorných meraní — nezávislá validácia modelu (`data/03_kontrolne_merania_142.csv`)
+Výpočty sme spracovali v **LibreOffice Calc** a nezávisle overili v **Pythone**.
 
-**Zdroj dát:**  
-Aktepe, E., & Ergün, U. (2026). *FDM 3D Printing Dataset: Printer Type, Materials, Process Parameters, and Tensile, Hardness and Roughness Test Results*. Mendeley Data, V2, DOI: [`10.17632/zd6td6svd6.2`](https://doi.org/10.17632/zd6td6svd6.2) (*Micromachines*, 2026).
+Práca obsahuje všetkých **21 bodov zadania**, rozdelených do ôsmich etáp.
 
 ---
 
-## Priebežný stav spracovania (21 bodov zadania)
+## 1. Cieľ práce a použité údaje
 
-| Etapa | Body zadania | Dokumentácia | Stav |
-| :---: | :--- | :--- | :---: |
-| **Etapa 1** | Úvod + Bod 1 (dáta, kódovanie, CPLOT) | [01_Data_Kodovanie_CPLOT.md](01_Data_Kodovanie_CPLOT.md) | `hotovo` |
-| **Etapa 2** | Body 2–5 (MNŠ, redukcia, hierarchickosť, rovnice) | [02_MNS_Redukcia_Rovnice.md](02_MNS_Redukcia_Rovnice.md) | `hotovo` |
-| **Etapa 3** | Body 6–8 ($R^2$, $R^2_{\text{adj}}$, PRESS, $R^2_{\text{pred}}$) | [03_Kvalita_Modelu_R2_PRESS.md](03_Kvalita_Modelu_R2_PRESS.md) | `hotovo` |
-| **Etapa 4** | Body 9–11 (celkový $F$-test, Lack of Fit, test krivosti) | [04_ANOVA_LackOfFit_Krivost.md](04_ANOVA_LackOfFit_Krivost.md) | `hotovo` |
-| **Etapa 5** | Body 12–15 (rezíduá + testy, $t$-testy, čiastočný $F$-test) | [05_Rezidua_a_Testy_Hypotez.md](05_Rezidua_a_Testy_Hypotez.md) | `hotovo` |
-| **Etapa 6** | Body 16–17 (grafy hlavných efektov a interakcií) | — | `spracovať` |
-| **Etapa 7** | Body 18–21 (predikcia, validácia 1:1, optimalizácia, SW) | — | `spracovať` |
+Cieľom bolo zistiť, ktoré parametre tlače najviac ovplyvňujú drsnosť povrchu a aké nastavenie by mohlo viesť k jej zníženiu.
 
-Podrobný zoznam všetkých 21 bodov je v [00_PREHLAD_ETAP.md](00_PREHLAD_ETAP.md).
+Sledovali sme tri faktory:
+
+| Faktor | Parameter | Jednotka | Dolná úroveň (−1) | Stred (0) | Horná úroveň (+1) |
+|---|---|---|---:|---:|---:|
+| A (t₁) | Výška vrstvy | mm | 0,1 | 0,2 | 0,3 |
+| B (t₂) | Hustota výplne | % | 20 | 50 | 80 |
+| C (t₃) | Rýchlosť tlače | mm/s | 30 | 50 | 70 |
+
+Sledovanou odozvou bola **drsnosť povrchu Ra [µm]**.
+
+Údaje sme získali z publikovaného datasetu FDM 3D tlače, z ktorého sme vybrali pozorovania materiálu PLA+ pri type tlačiarne označenom ako `closed`.
+
+### Rozdelenie údajov
+
+| Skupina | Počet pozorovaní | Použitie |
+|---|---:|---|
+| Faktoriálne body | 64 | Výpočet regresného modelu |
+| Centrálne body | 7 | Test krivosti a Lack of Fit |
+| Odložené kontrolné údaje | 142 | Overenie predikcií |
+| **Spolu** | **213** | |
+
+Kontrolné údaje pochádzajú z rovnakého publikovaného datasetu, ale neboli použité pri výpočte regresných koeficientov.
+
+### Zdroj údajov
+
+Aktepe, E., Ergün, U. (2026): *FDM 3D Printing Dataset: Printer Type, Materials, Process Parameters, and Tensile, Hardness and Roughness Test Results*. Mendeley Data, verzia 2.
+
+DOI: https://doi.org/10.17632/zd6td6svd6.2
 
 ---
 
-## Hlavné priebežné výsledky (Etapy 1–4)
+## 2. Spracovanie semestrálnej práce
 
-* **Kódovaný model:** $\hat{R}_a = 4{,}7766 + 2{,}2182\,t_1 + 0{,}1920\,t_2 + 0{,}5787\,t_3 + 0{,}2524\,t_1 t_3$
-* **Pôvodný model:** $\hat{R}_a = -0{,}1643 + 15{,}8716\,x_1 + 0{,}00640\,x_2 + 0{,}00369\,x_3 + 0{,}12620\,x_1 x_3$
-* **Kvalita:** $R^2 = 93{,}00\,\%$, $R^2_{\text{adj}} = 92{,}52\,\%$, $R^2_{\text{pred}} = 91{,}76\,\%$ (`PRESS = 30,37`)
-* **Testy modelu ($\alpha = 0{,}05$):**
-  * Celkový $F$-test: $F_0 = 195{,}88$, $p = 2{,}45 \times 10^{-33}$ (model je významný)
-  * Lack of Fit: $F_0 = 0{,}91$, $p = 0{,}466$ (adekvátny model, *No LOF*)
-  * Test krivosti: $F_0 = 0{,}17$, $p = 0{,}682$ (kvadratické členy nie sú potrebné)
+Prácu sme rozdelili do ôsmich etáp.
+
+| Etapa | Body zadania | Obsah | Dokumentácia | Stav |
+|---|---|---|---|---|
+| 1 | Bod 1 | Údaje, kódovanie, CPLOT | [Etapa 1](01_Data_Kodovanie_CPLOT.md) | Hotovo |
+| 2 | Body 2–5 | MNŠ, redukcia modelu, regresné rovnice | [Etapa 2](02_MNS_Redukcia_Rovnice.md) | Hotovo |
+| 3 | Body 6–8 | R², upravené R², PRESS, predikčné R² | [Etapa 3](03_Kvalita_Modelu_R2_PRESS.md) | Hotovo |
+| 4 | Body 9–11 | ANOVA, F-test, Lack of Fit, krivosť | [Etapa 4](04_ANOVA_LackOfFit_Krivost.md) | Hotovo |
+| 5 | Body 12–15 | Rezíduá a testy hypotéz | [Etapa 5](05_Rezidua_a_Testy_Hypotez.md) | Hotovo |
+| 6 | Body 16–17 | Hlavné efekty a interakcie | [Etapa 6](06_Hlavne_Efekty_a_Interakcie.md) | Hotovo |
+| 7 | Body 18–20 | Predikcia, validácia a optimalizácia | [Etapa 7](07_Predikcia_Validacia_Optimalizacia.md) | Hotovo |
+| 8 | Bod 21 | Porovnanie Calcu a Pythonu | [Etapa 8](08_Porovnanie_Softverov.md) | Hotovo |
+
+Podrobný zoznam jednotlivých bodov sa nachádza v dokumente [00_PREHLAD_ETAP.md](00_PREHLAD_ETAP.md).
 
 ---
 
-## Štruktúra repozitára
+## 3. Hlavné výsledky
+
+### Regresný model
+
+Po vyhodnotení štatistickej významnosti členov sme zostavili redukovaný regresný model.
+
+**Model v kódovaných jednotkách:**
+
+$$
+\hat R_a=4{,}776646+2{,}218177t_1+0{,}191979t_2+0{,}578667t_3+0{,}252406t_1t_3
+$$
+
+**Model v pôvodných jednotkách:**
+
+$$
+\hat R_a=-0{,}164309+15{,}871615x_1+0{,}006399x_2+0{,}003693x_3+0{,}126203x_1x_3
+$$
+
+Model obsahuje všetky tri hlavné faktory a interakciu medzi výškou vrstvy a rýchlosťou tlače.
+
+### Kvalita modelu
+
+| Ukazovateľ | Výsledok |
+|---|---:|
+| R² redukovaného modelu | 93,00 % |
+| Upravené R² | 92,52 % |
+| Predikčné R² | 91,76 % |
+| PRESS | 30,371385 |
+| Celkový F-test | 195,876335 |
+| p-hodnota celkového F-testu | ≈ 2,45 × 10⁻³³ |
+
+Regresný model vysvetľuje približne 93 % variability odozvy v analyzovaných faktoriálnych údajoch.
+
+### Hlavné efekty
+
+Najväčší hlavný efekt mala **výška vrstvy**, nasledovala rýchlosť tlače a hustota výplne.
+
+| Faktor | Hlavný efekt |
+|---|---:|
+| Výška vrstvy | +4,4364 µm |
+| Rýchlosť tlače | +1,1573 µm |
+| Hustota výplne | +0,3840 µm |
+
+Zo skúmaných dvojfaktorových interakcií sa ako štatisticky významná preukázala interakcia **výšky vrstvy a rýchlosti tlače**.
+
+### Predikcia a validácia
+
+Pre nastavenie **0,15 mm / 40 % / 60 mm/s** sme vypočítali predikovanú drsnosť:
+
+$$
+\boxed{\hat R_a=3{,}829796\ \mu m}
+$$
+
+Model sme následne overili na 142 odložených pozorovaniach.
+
+| Ukazovateľ validácie | Výsledok |
+|---|---:|
+| MAE | 0,626438 µm |
+| RMSE | 0,798591 µm |
+| Priamy validačný R² | 84,03 % |
+
+### Optimalizácia
+
+Podľa regresného modelu sme najnižšiu predikovanú drsnosť získali pri nastavení:
+
+- Výška vrstvy: **0,10 mm**
+- Hustota výplne: **20 %**
+- Rýchlosť tlače: **30 mm/s**
+
+Predikovaná drsnosť:
+
+$$
+\boxed{R_{a,\min}=2{,}040229\ \mu m}
+$$
+
+Ide o minimum použitého regresného modelu v skúmanom rozsahu faktorov.
+
+---
+
+## 4. Porovnanie softvérov
+
+Na nezávislé overenie výpočtov sme použili Python s knižnicami `numpy` a `scipy`.
+
+Program načítava údaje z CSV súborov, vypočíta regresné modely a porovná výsledky s hodnotami uloženými v LibreOffice Calc.
+
+**Výsledok kontroly:**
+
+| Kontrola | Výsledok |
+|---|---:|
+| Porovnané hodnoty | 26 |
+| Zhodné hodnoty | 26 |
+| Nezhodné hodnoty | 0 |
+
+Najväčší zistený numerický rozdiel bol približne `9,5 × 10⁻¹³`.
+
+Výpočty v oboch programoch sa teda zhodovali v zvolenej numerickej tolerancii.
+
+Podrobné porovnanie je spracované v [Etape 8](08_Porovnanie_Softverov.md).
+
+---
+
+## 5. Štruktúra repozitára
 
 ```text
 .
-├── DoE_PLA_Roughness.ods        # Hlavný pracovný zošit LibreOffice Calc
-├── 00_PREHLAD_ETAP.md           # Stavový prehľad etáp a 21 bodov zadania
-├── 01_Data_Kodovanie_CPLOT.md   # Etapa 1: dáta, kódovanie, CPLOT
-├── 02_MNS_Redukcia_Rovnice.md   # Etapa 2: MNŠ, redukcia, rovnice
-├── 03_Kvalita_Modelu_R2_PRESS.md# Etapa 3: R², Adj R², PRESS, R²_pred
-├── 04_ANOVA_LackOfFit_Krivost.md# Etapa 4: F-test, Lack of Fit, krivosť
-├── data/                        # Vyfiltrované CSV/ODS tabuľky (64 / 7 / 142)
-├── grafy/                       # Vygenerované grafy (300 DPI)
-└── scripts/                     # Overovacie Python skripty (NumPy/SciPy/Matplotlib)
+├── README.md
+├── 00_PREHLAD_ETAP.md
+├── 01_Data_Kodovanie_CPLOT.md
+├── 02_MNS_Redukcia_Rovnice.md
+├── 03_Kvalita_Modelu_R2_PRESS.md
+├── 04_ANOVA_LackOfFit_Krivost.md
+├── 05_Rezidua_a_Testy_Hypotez.md
+├── 06_Hlavne_Efekty_a_Interakcie.md
+├── 07_Predikcia_Validacia_Optimalizacia.md
+├── 08_Porovnanie_Softverov.md
+├── 08_vysledok_porovnania.txt
+├── DoE_PLA_Roughness.ods
+├── data/
+│   ├── 01_faktory_2na3_64.csv
+│   ├── 01_faktory_2na3_64.ods
+│   ├── 02_centrove_body_7.csv
+│   ├── 02_centrove_body_7.ods
+│   └── 03_kontrolne_merania_142.csv
+├── grafy/
+└── scripts/
+    ├── 01_prepare_data_and_cplot.py
+    ├── 02_ols_reduction_equations.py
+    ├── 03_r2_adj_pred.py
+    ├── 04_anova_lof_curvature.py
+    ├── 05_residuals_and_tests.py
+    └── 08_porovnanie_softverov.py
 ```
 
-## Spustenie overovacích skriptov
+Priečinok `grafy` obsahuje grafy jednotlivých štatistických analýz.
 
-Vyžaduje iba štandardné balíky `numpy`, `scipy`, `matplotlib`:
+Priečinok `scripts` obsahuje Python programy použité na prípravu údajov a overenie výpočtov.
+
+---
+
+## 6. Spustenie Python programov
+
+Na spustenie overovacích skriptov sú potrebné knižnice:
 
 ```bash
-python3 scripts/01_prepare_data_and_cplot.py
-python3 scripts/02_ols_reduction_equations.py
-python3 scripts/03_r2_adj_pred.py
-python3 scripts/04_anova_lof_curvature.py
+python -m pip install numpy scipy matplotlib
 ```
+
+Jednotlivé programy môžeme spustiť z hlavného priečinka projektu:
+
+```bash
+python scripts/02_ols_reduction_equations.py
+python scripts/03_r2_adj_pred.py
+python scripts/04_anova_lof_curvature.py
+python scripts/05_residuals_and_tests.py
+python scripts/08_porovnanie_softverov.py
+```
+
+Program na porovnanie softvérov pracuje aj so súborom `DoE_PLA_Roughness.ods`. Preto musí byť v projekte jeho aktuálna verzia so všetkými siedmimi hárkami.
+
+**Poznámka k skriptu etapy 1:** Program `01_prepare_data_and_cplot.py` slúži na prvotnú prípravu údajov z originálneho datasetu. Vyžaduje externý zdrojový súbor `3d printing parametres dataset.xlsx` v priečinku `Dataset` o jednu úroveň vyššie než hlavný priečinok projektu. Tento zdrojový XLSX nie je súčasťou repozitára.
+
+Pripravené CSV súbory potrebné na ďalšie výpočty sa už v repozitári nachádzajú.
+
+---
+
+## 7. Obmedzenia použitých údajov
+
+Pri zostavovaní modelu sme sledovali tri parametre tlače. V publikovaných údajoch sa však mohol meniť aj vzor výplne (*Infill Pattern*).
+
+Pozorovania pri rovnakej kombinácii našich troch faktorov preto nemusia predstavovať úplne identické experimentálne opakovania.
+
+Toto obmedzenie treba zohľadniť najmä pri interpretácii štatistických testov a pri prenášaní výsledkov na reálnu 3D tlač.
+
+---
+
+## Záver
+
+V semestrálnej práci sme spracovali všetkých **21 bodov zadania**.
+
+Zostavili sme regresný model drsnosti, vyhodnotili významnosť faktorov a ich interakcií, preverili kvalitu modelu a využili ho na predikciu a optimalizáciu parametrov tlače.
+
+Výsledky sme zároveň nezávisle prepočítali v Pythone a porovnali s výpočtami v LibreOffice Calc.
+
+Tým sme získali ucelené vyhodnotenie vybraného experimentu aj podklady na obhajobu jednotlivých postupov.
