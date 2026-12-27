@@ -130,5 +130,4 @@ Tieto výsledky sú v súlade s redukovaným regresným modelom použitým v pre
 
 Aktepe, E., Ergün, U. (2026): *FDM 3D Printing Dataset: Printer Type, Materials, Process Parameters, and Tensile, Hardness and Roughness Test Results*. Mendeley Data, verzia 2. DOI: 10.17632/zd6td6svd6.2.
 
-Výpočty vychádzajú zo súboru `data/01_faktory_2na3_64.csv` v spoločnom GitHub repozitári. Grafy zobrazujú aritmetické priemery z publikovaných meraní.
 
