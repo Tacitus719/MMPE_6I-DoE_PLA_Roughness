@@ -15,9 +15,11 @@ Graf hlavných efektov (Main Effects Plot) znázorňuje, ako sa mení priemerná
 
 Hlavný efekt faktora vypočítame:
 
-\[
-E_j=\overline{y}_{j,+1}-\overline{y}_{j,-1}
-\]
+
+$$
+E_j = \overline{y}_{j,+1} - \overline{y}_{j,-1}
+$$
+
 
 Kladný efekt znamená, že zvýšenie faktora spôsobuje nárast priemernej odozvy. Záporný efekt znamená jej pokles.
 
