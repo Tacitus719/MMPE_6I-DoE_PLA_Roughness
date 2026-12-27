@@ -5,7 +5,8 @@
 > **Experiment:** Úplný faktoriálny plán 2³  
 > **Počet analyzovaných meraní:** 64 (8 kombinácií × 8 pozorovaní)  
 > **Odozva:** Priemerná drsnosť povrchu Ra [µm]  
-> **Hladina významnosti:** α = 0,05
+> **Hladina významnosti:** α = 0,05  
+> **Podklad výpočtov:** `DoE_PLA_Roughness.ods`, hárky `2_MNS_Plny_a_Redukovany` a `6_Efekty_a_Interakcie`
 
 ## Bod 16 – Grafy hlavných efektov sledovaných faktorov (2 body)
 
@@ -19,7 +20,9 @@ $$
 E_j = \overline{y}_{j,+1} - \overline{y}_{j,-1}
 $$
 
-Kladný efekt znamená, že zvýšenie faktora je v analyzovaných údajoch spojené s nárastom priemernej odozvy. Záporný efekt znamená jej pokles.
+Kladný efekt znamená, že zvýšenie faktora je v analyzovaných údajoch spojené s nárastom priemernej odozvy.
+
+Záporný efekt znamená jej pokles.
 
 ### Výpočet hlavných efektov
 
@@ -37,11 +40,51 @@ Na výpočet bolo použitých 64 nameraných hodnôt z faktoriálneho plánu 2³
 
 ### Interpretácia výsledkov
 
-**Faktor A – Výška vrstvy:** Zvýšenie výšky vrstvy z 0,1 mm na 0,3 mm je spojené so zvýšením priemernej drsnosti približne o 4,436 µm. Ide o faktor s najvýraznejším vplyvom. Pri väčšej výške vrstvy môžu vznikať výraznejšie nerovnosti povrchu.
+**Faktor A – Výška vrstvy:**
 
-**Faktor B – Hustota výplne:** Zvýšenie hustoty výplne z 20 % na 80 % je spojené so zvýšením priemernej drsnosti približne o 0,384 µm. Zo všetkých troch skúmaných faktorov má najmenší hlavný efekt.
+Zvýšenie výšky vrstvy z 0,1 mm na 0,3 mm je spojené so zvýšením priemernej drsnosti približne o 4,436 µm.
 
-**Faktor C – Rýchlosť tlače:** Zvýšenie rýchlosti z 30 mm/s na 70 mm/s je spojené so zvýšením priemernej drsnosti približne o 1,157 µm. Rýchlosť tlače predstavuje druhý najvýznamnejší faktor z hľadiska veľkosti hlavného efektu.
+Ide o faktor s najvýraznejším vplyvom. Pri väčšej výške vrstvy môžu vznikať výraznejšie nerovnosti povrchu.
+
+**Faktor B – Hustota výplne:**
+
+Zvýšenie hustoty výplne z 20 % na 80 % je spojené so zvýšením priemernej drsnosti približne o 0,384 µm.
+
+Zo všetkých troch skúmaných faktorov má najmenší hlavný efekt.
+
+**Faktor C – Rýchlosť tlače:**
+
+Zvýšenie rýchlosti z 30 mm/s na 70 mm/s je spojené so zvýšením priemernej drsnosti približne o 1,157 µm.
+
+Rýchlosť tlače predstavuje druhý najvýznamnejší faktor z hľadiska veľkosti hlavného efektu.
+
+### Overenie výpočtu pomocou regresných koeficientov
+
+V dvojúrovňovom faktoriálnom pláne je hlavný efekt dvojnásobkom príslušného regresného koeficientu úplného modelu:
+
+$$
+E_j = 2b_j
+$$
+
+Pre faktor A:
+
+$$
+E_A = 2 \cdot 2{,}218177083 = 4{,}436354166\ \mu m
+$$
+
+Pre faktor B:
+
+$$
+E_B = 2 \cdot 0{,}191979167 = 0{,}383958334\ \mu m
+$$
+
+Pre faktor C:
+
+$$
+E_C = 2 \cdot 0{,}578666667 = 1{,}157333334\ \mu m
+$$
+
+Výsledky z regresných koeficientov sa zhodujú s rozdielmi skupinových priemerov.
 
 ### Záver k bodu 16
 
@@ -49,55 +92,26 @@ Z porovnania hlavných efektov vyplýva poradie faktorov podľa absolútnej veľ
 
 **Výška vrstvy (A) > Rýchlosť tlače (C) > Hustota výplne (B).**
 
-Všetky tri faktory majú kladný hlavný efekt. Z pohľadu minimalizácie drsnosti je preto vhodné uprednostniť nižšiu výšku vrstvy a nižšiu rýchlosť tlače. Toto hodnotenie vychádza z pozorovaných priemerov, pričom interakcie faktorov sa posudzujú osobitne.
+Všetky tri faktory majú kladný hlavný efekt.
 
-### Pointa na obhajobu – Bod 16
+Z pohľadu minimalizácie drsnosti je preto vhodné uprednostniť nižšiu výšku vrstvy a nižšiu rýchlosť tlače.
 
-**Čo sme zisťovali?**
+Toto hodnotenie vychádza z pozorovaných priemerov, pričom interakcie faktorov sa posudzujú osobitne.
 
-Zisťovali sme, ktorý z troch skúmaných parametrov FDM 3D tlače má najväčší vplyv na priemernú drsnosť povrchu Ra.
-
-**Ako sme vypočítali hlavný efekt?**
-
-Od priemernej hodnoty drsnosti pri hornej úrovni faktora (+1) sme odpočítali priemernú hodnotu pri dolnej úrovni (−1).
-
-Napríklad pre výšku vrstvy:
-
-$$
-E_A = 6,994823 - 2,558469 = 4,436354\ \mu m
-$$
-
-**Prečo je hlavný efekt dvojnásobkom regresného koeficientu?**
-
-Pri dvojúrovňovom faktoriálnom pláne používame kódované hodnoty −1 a +1. Rozdiel medzi týmito úrovňami je 2, preto platí:
-
-$$
-E_A = 2b_A
-$$
-
-Napríklad:
-
-$$
-2 \cdot 2,218177 = 4,436354
-$$
-
-Tým vieme overiť správnosť vypočítaného efektu.
-
-**Ako interpretujeme graf?**
-
-- Stúpajúca priamka znamená kladný hlavný efekt.
-- Klesajúca priamka znamená záporný hlavný efekt.
-- Čím väčší je rozdiel medzi koncovými hodnotami, tým väčší je hlavný efekt.
-
-**Ktorý faktor je najdôležitejší?**
-
-Výška vrstvy, pretože jej efekt dosiahol +4,4364 µm. Najmenší efekt má hustota výplne (+0,3840 µm).
-
-**Znamená veľký efekt automaticky štatistickú významnosť?**
-
-Nie. Veľkosť efektu vyjadruje zmenu priemernej odozvy. Štatistickú významnosť posudzujeme samostatne pomocou testov a p-hodnôt.
-
-> **Zapamätať na obhajobu:** Najväčší vplyv na drsnosť má výška vrstvy, potom rýchlosť tlače a nakoniec hustota výplne. Hlavný efekt počítame ako rozdiel priemerov na hornej a dolnej úrovni faktora.
+> **Na obhajobu:**
+>
+> - **Čo sme zisťovali?** Ktorý z troch parametrov FDM tlače najviac ovplyvňuje priemernú drsnosť povrchu Ra.
+> - **Čo je hlavný efekt?** Rozdiel priemernej odozvy pri hornej (+1) a dolnej (−1) úrovni faktora.
+> - **Ako sa počíta?** Od priemeru pri hornej úrovni odpočítame priemer pri dolnej úrovni.
+> - **Koľko údajov sme použili?** Celkovo 64 pozorovaní, pričom pre každú úroveň jednotlivého faktora máme 32 hodnôt.
+> - **Ktorý faktor má najväčší efekt?** Výška vrstvy A s efektom **+4,4364 µm**.
+> - **Ktorý faktor má najmenší efekt?** Hustota výplne B s efektom **+0,3840 µm**.
+> - **Ako interpretujeme graf?** Stúpajúca čiara znamená kladný efekt, klesajúca záporný efekt. Čím väčší rozdiel medzi koncovými hodnotami, tým väčší hlavný efekt.
+> - **Prečo platí E = 2b?** Pretože rozdiel kódovaných úrovní +1 a −1 je 2, preto je rozdiel predikovaných priemerov dvojnásobkom regresného koeficientu.
+> - **Znamená veľký efekt automaticky štatistickú významnosť?** Nie. Veľkosť efektu vyjadruje zmenu priemernej odozvy, zatiaľ čo štatistická významnosť sa overuje samostatnými testami a p-hodnotami.
+> - **Aké nastavenie je vhodné na zníženie drsnosti?** Predovšetkým nižšia výška vrstvy a nižšia rýchlosť tlače.
+>
+> **Hlavný výsledok:** Najväčší hlavný efekt má **výška vrstvy (+4,4364 µm)**, nasleduje **rýchlosť tlače (+1,1573 µm)** a **hustota výplne (+0,3840 µm)**.
 
 ---
 
@@ -113,7 +127,11 @@ Graf interakcie (Interaction Plot) obsahuje dve krivky, ktoré znázorňujú pri
 - Rozbiehajúce sa alebo križujúce sa čiary naznačujú možnú interakciu.
 - Štatistickú významnosť interakcie overujeme testom regresného koeficientu.
 
-Pre tri faktory skúmame všetky párové interakcie: AB, AC a BC.
+Pre tri faktory skúmame všetky párové interakcie:
+
+- **A × B** – Výška vrstvy × Hustota výplne.
+- **A × C** – Výška vrstvy × Rýchlosť tlače.
+- **B × C** – Hustota výplne × Rýchlosť tlače.
 
 ### Grafické znázornenie
 
@@ -126,7 +144,13 @@ Pre tri faktory skúmame všetky párové interakcie: AB, AC a BC.
 | 0,1 mm | 2,2339 µm | 2,8830 µm |
 | 0,3 mm | 6,9354 µm | 7,0542 µm |
 
-Krivky majú rozdielne sklony, ale obe výrazne rastú so zvýšením výšky vrstvy. Rozdiel sklonov naznačuje určitú interakciu, ktorá však podľa úplného faktoriálneho regresného modelu nie je štatisticky významná (p ≈ 0,113 > 0,05).
+Krivky majú rozdielne sklony, ale obe výrazne rastú so zvýšením výšky vrstvy.
+
+Rozdiel sklonov naznačuje určitú interakciu, ktorá však podľa úplného faktoriálneho regresného modelu nie je štatisticky významná:
+
+$$
+p_{AB} \approx 0{,}113 > 0{,}05
+$$
 
 ### Interakcia A × C – Výška vrstvy × Rýchlosť tlače
 
@@ -135,11 +159,81 @@ Krivky majú rozdielne sklony, ale obe výrazne rastú so zvýšením výšky vr
 | 0,1 mm | 2,2322 µm | 2,8847 µm |
 | 0,3 mm | 6,1638 µm | 7,8259 µm |
 
-Pri výške vrstvy 0,1 mm zvýšenie rýchlosti tlače zodpovedá nárastu priemernej drsnosti približne o 0,653 µm. Pri výške vrstvy 0,3 mm je však nárast až 1,662 µm.
+Pri výške vrstvy **0,1 mm** zvýšenie rýchlosti z 30 na 70 mm/s zodpovedá nárastu priemernej drsnosti približne o **0,653 µm**.
+
+Pri výške vrstvy **0,3 mm** je však nárast až **1,662 µm**.
 
 To znamená, že účinok rýchlosti tlače je výraznejší pri väčšej výške vrstvy.
 
-Interakcia A × C je štatisticky významná (p ≈ 0,003 < 0,05). Preto zostala zachovaná aj v redukovanom regresnom modeli z predchádzajúcich etáp práce.
+Interakcia A × C je štatisticky významná:
+
+$$
+p_{AC} \approx 0{,}003 < 0{,}05
+$$
+
+Preto zostala zachovaná aj v redukovanom regresnom modeli z predchádzajúcich etáp práce.
+
+### Číselné overenie interakcie A × C
+
+Pri nízkej výške vrstvy 0,1 mm:
+
+$$
+\Delta R_{a,C-} = 2{,}884796 - 2{,}232208
+$$
+
+$$
+\Delta R_{a,C-} = 0{,}652588\ \mu m
+$$
+
+Pri vysokej výške vrstvy 0,3 mm:
+
+$$
+\Delta R_{a,C+} = 7{,}825896 - 6{,}163750
+$$
+
+$$
+\Delta R_{a,C+} = 1{,}662146\ \mu m
+$$
+
+Rozdiel účinkov rýchlosti:
+
+$$
+\Delta_{\text{interakcia}} =
+1{,}662146 - 0{,}652588
+$$
+
+$$
+\boxed{\Delta_{\text{interakcia}} = 1{,}009558\ \mu m}
+$$
+
+Zvýšenie rýchlosti má teda pri vyššej výške vrstvy približne o 1,01 µm väčší účinok na drsnosť.
+
+### Overenie interakcie regresným koeficientom
+
+V dvojúrovňovom faktoriálnom pláne môžeme rozdiel účinkov dvoch faktorov vypočítať ako:
+
+$$
+\Delta_{\text{interakcia}} = 4b_{AC}
+$$
+
+Koeficient interakcie z úplného regresného modelu:
+
+$$
+b_{AC} = 0{,}25240625
+$$
+
+Po dosadení:
+
+$$
+\Delta_{\text{interakcia}} =
+4 \cdot 0{,}25240625
+$$
+
+$$
+\boxed{\Delta_{\text{interakcia}} = 1{,}009625\ \mu m}
+$$
+
+Výsledok z regresného koeficientu sa zhoduje s rozdielom účinkov z tabuľky v rámci použitého zaokrúhlenia.
 
 ### Interakcia B × C – Hustota výplne × Rýchlosť tlače
 
@@ -148,9 +242,15 @@ Interakcia A × C je štatisticky významná (p ≈ 0,003 < 0,05). Preto zostala
 | 20 % | 4,0027 µm | 5,1666 µm |
 | 80 % | 4,3933 µm | 5,5440 µm |
 
-Krivky sú takmer rovnobežné. Zvýšenie rýchlosti tlače zodpovedá veľmi podobnému nárastu drsnosti pri oboch úrovniach hustoty výplne.
+Krivky sú takmer rovnobežné.
 
-Interakcia B × C nie je štatisticky významná (p ≈ 0,968 > 0,05).
+Zvýšenie rýchlosti tlače zodpovedá veľmi podobnému nárastu drsnosti pri oboch úrovniach hustoty výplne.
+
+Interakcia B × C nie je štatisticky významná:
+
+$$
+p_{BC} \approx 0{,}968 > 0{,}05
+$$
 
 ### Súhrn štatistickej významnosti interakcií
 
@@ -158,112 +258,117 @@ Hodnoty p boli získané vyhodnotením úplného faktoriálneho modelu obsahujú
 
 | Interakcia | p-hodnota | Záver pri α = 0,05 |
 |---|---:|---|
-| A × B | 0,113 | Nevýznamná |
+| A × B | 0,113 | Štatisticky nevýznamná |
 | A × C | **0,003** | **Štatisticky významná** |
-| B × C | 0,968 | Nevýznamná |
+| B × C | 0,968 | Štatisticky nevýznamná |
+
+### Hypotézy a rozhodnutie
+
+Pre každú interakciu samostatne testujeme:
+
+$$
+H_0: \beta_{ij} = 0
+$$
+
+$$
+H_1: \beta_{ij} \ne 0
+$$
+
+Kde βᵢⱼ predstavuje skutočný regresný koeficient príslušnej interakcie.
+
+**Hladina významnosti:**
+
+$$
+\alpha = 0{,}05
+$$
+
+Rozhodovacie pravidlo:
+
+- Ak **p < 0,05**, nulovú hypotézu zamietame.
+- Ak **p ≥ 0,05**, nulovú hypotézu nezamietame.
+
+**Výsledky:**
+
+- **A × B:** p = 0,113 → nulovú hypotézu nezamietame.
+- **A × C:** p = 0,003 → nulovú hypotézu zamietame.
+- **B × C:** p = 0,968 → nulovú hypotézu nezamietame.
+
+Štatisticky významná sa preukázala iba interakcia výšky vrstvy a rýchlosti tlače.
 
 ### Záver k bodu 17
 
 Najvýznamnejšou interakciou je spoločné pôsobenie výšky vrstvy a rýchlosti tlače (A × C).
 
-Pri väčšej výške vrstvy sa nepriaznivý vplyv zvýšenej rýchlosti tlače na kvalitu povrchu zosilňuje. Z tohto dôvodu je pri nastavovaní parametrov FDM tlače potrebné zohľadňovať oba faktory súčasne.
+Pri väčšej výške vrstvy sa nepriaznivý vplyv zvýšenej rýchlosti tlače na kvalitu povrchu zosilňuje.
+
+Z tohto dôvodu je pri nastavovaní parametrov FDM tlače potrebné zohľadňovať oba faktory súčasne.
 
 Interakcie A × B a B × C sa na hladine významnosti 0,05 nepreukázali ako štatisticky významné.
 
 Tieto výsledky sú v súlade s redukovaným regresným modelom použitým v predchádzajúcich etapách, ktorý obsahuje hlavné efekty A, B, C a interakciu A × C.
 
-### Pointa na obhajobu – Bod 17
-
-**Čo je interakcia faktorov?**
-
-Interakcia znamená, že účinok jedného faktora závisí od hodnoty druhého faktora. Faktory teda nepôsobia úplne nezávisle.
-
-**Ako rozpoznáme interakciu v grafe?**
-
-Ak sú čiary približne rovnobežné, interakcia je malá. Ak sa čiary rozchádzajú, zbiehajú alebo križujú, môže medzi faktormi existovať interakcia.
-
-**Ktorá interakcia je v našom experimente významná?**
-
-Interakcia A × C, teda výška vrstvy × rýchlosť tlače.
-
-Jej p-hodnota je približne 0,003, čo je menej ako hladina významnosti α = 0,05.
-
-**Ako dokážeme interakciu A × C číselne vysvetliť?**
-
-Pri nízkej výške vrstvy 0,1 mm:
-
-$$
-\Delta R_{a,C-} = 2,884796 - 2,232208 = 0,652588\ \mu m
-$$
-
-Pri vysokej výške vrstvy 0,3 mm:
-
-$$
-\Delta R_{a,C+} = 7,825896 - 6,163750 = 1,662146\ \mu m
-$$
-
-Rozdiel týchto účinkov:
-
-$$
-1,662146 - 0,652588 = 1,009558\ \mu m
-$$
-
-Pri vyššej výške vrstvy má teda zvýšenie rýchlosti podstatne väčší vplyv na drsnosť.
-
-**Ako súvisí interakcia s regresným modelom?**
-
-Párová interakcia faktorov A a C sa zapisuje ako súčin kódovaných faktorov:
-
-$$
-b_{AC} \cdot t_A \cdot t_C
-$$
-
-V našom modeli je koeficient tejto interakcie približne:
-
-$$
-b_{AC} = 0,252406
-$$
-
-Pre dvojúrovňový plán platí:
-
-$$
-\Delta_{\text{interakcia}} = 4b_{AC}
-$$
-
-Teda približne:
-
-$$
-4 \cdot 0,252406 = 1,009624\ \mu m
-$$
-
-Drobné rozdiely oproti výpočtu z priemerov sú spôsobené zaokrúhľovaním použitých hodnôt.
-
-**Prečo ostatné interakcie nezostali v modeli?**
-
-Pretože interakcie A × B a B × C majú p-hodnoty väčšie ako 0,05, a preto sa ich štatistická významnosť na zvolenej hladine nepotvrdila.
-
-**Prečo je náš regresný model hierarchický?**
-
-Pretože ak v modeli ponecháme interakciu A × C, musíme ponechať aj samostatné členy A a C, aj keby niektorý z nich nebol štatisticky významný.
-
-**Čo znamená štatisticky významná interakcia v praxi?**
-
-Pri hľadaní vhodných parametrov tlače nestačí posudzovať iba výšku vrstvy a rýchlosť samostatne. Ich spoločná kombinácia ovplyvňuje výslednú drsnosť povrchu.
-
-> **Zapamätať na obhajobu:** Najdôležitejšia interakcia je výška vrstvy × rýchlosť tlače. Pri väčšej výške vrstvy sa účinok zvýšenia rýchlosti na drsnosť zosilňuje. Preto je potrebné oba parametre optimalizovať spoločne.
+> **Na obhajobu:**
+>
+> - **Čo je interakcia faktorov?** Situácia, keď účinok jedného faktora na odozvu závisí od hodnoty druhého faktora.
+> - **Ako rozpoznáme interakciu v grafe?** Ak sú čiary rovnobežné, interakcia je malá. Ak sa rozchádzajú, zbiehajú alebo križujú, môže medzi faktormi existovať interakcia.
+> - **Ktoré interakcie sme skúmali?** A × B, A × C a B × C.
+> - **Ktorá interakcia je štatisticky významná?** Výška vrstvy × Rýchlosť tlače, teda **A × C**.
+> - **Aká je jej p-hodnota?** Približne **p = 0,003**, čo je menej ako α = 0,05.
+> - **Čo znamená táto interakcia v praxi?** Pri väčšej výške vrstvy má zvýšenie rýchlosti tlače výraznejší vplyv na drsnosť povrchu.
+> - **Ako to vieme dokázať číselne?** Pri výške vrstvy 0,1 mm spôsobí zvýšenie rýchlosti nárast drsnosti o 0,653 µm, zatiaľ čo pri výške vrstvy 0,3 mm je nárast približne 1,662 µm.
+> - **Aký je rozdiel týchto účinkov?** Približne **1,01 µm**.
+> - **Ako sa interakcia zapisuje v regresnom modeli?** Ako súčin faktorov, napríklad **b_AC · t₁ · t₃**.
+> - **Prečo platí Δ = 4b_AC?** Pri porovnaní rozdielov účinkov medzi dvoma úrovňami faktorov sa v kódovanom dvojúrovňovom pláne koeficient interakcie násobí štyrmi.
+> - **Prečo ostatné interakcie nie sú významné?** Pretože ich p-hodnoty sú väčšie ako 0,05.
+> - **Prečo sme ponechali interakciu A × C v redukovanom modeli?** Pretože je štatisticky významná a pomáha vysvetľovať závislosť drsnosti od spoločného nastavenia výšky vrstvy a rýchlosti.
+> - **Čo znamená hierarchický regresný model?** Ak v modeli ponecháme interakciu A × C, ponecháme aj hlavné efekty A a C.
+> - **Čo je praktický záver?** Pri optimalizácii tlače nestačí posudzovať výšku vrstvy a rýchlosť samostatne. Treba zohľadniť ich kombináciu.
+>
+> **Hlavný výsledok:** Štatisticky významná je interakcia **A × C (p ≈ 0,003)**. Pri väčšej výške vrstvy sa účinok zvýšenej rýchlosti tlače na drsnosť zosilňuje.
 
 ---
 
-### Poznámka k použitej metodike
+## Spoločný záver etapy 6
 
-Analyzovaných 64 hodnôt predstavuje údaje vybrané z publikovaného datasetu. Pri rovnakých troch skúmaných faktoroch sa mohol meniť aj vzor výplne (Infill Pattern), ktorý nie je samostatným faktorom nášho regresného modelu.
+### Bod 16 – Hlavné efekty
 
-Preto osem hodnôt v jednom bode plánu nemožno bez výhrady považovať za úplne identické experimentálne replikácie. Táto skutočnosť predstavuje metodické obmedzenie pri interpretácii štatistických testov.
+Z troch skúmaných parametrov má najväčší hlavný efekt **výška vrstvy (+4,4364 µm)**.
+
+Nasleduje rýchlosť tlače (+1,1573 µm) a hustota výplne (+0,3840 µm).
+
+Všetky tri faktory majú v analyzovaných údajoch kladný hlavný efekt.
+
+### Bod 17 – Interakcie
+
+Z troch skúmaných párových interakcií sa ako štatisticky významná preukázala iba **interakcia A × C**, teda výška vrstvy × rýchlosť tlače.
+
+Pri väčšej výške vrstvy sa účinok zvýšenej rýchlosti tlače na drsnosť zosilňuje.
+
+Výsledky podporujú použitie redukovaného regresného modelu obsahujúceho hlavné efekty A, B, C a interakciu A × C.
+
+---
+
+### Poznámka k metodike
+
+Analyzovaných 64 hodnôt predstavuje údaje vybrané z publikovaného datasetu.
+
+Pri rovnakých hodnotách troch skúmaných faktorov sa mohol meniť aj vzor výplne (*Infill Pattern*), ktorý nie je samostatným faktorom nášho regresného modelu.
+
+Preto osem hodnôt v jednom bode plánu nemožno bez výhrady považovať za úplne identické experimentálne replikácie.
+
+Táto skutočnosť predstavuje metodické obmedzenie pri interpretácii štatistických testov.
 
 Hlavné efekty a grafy interakcií zobrazujú rozdiely priemerov v analyzovanom súbore údajov.
 
+### Použité súbory
+
+- Výpočtový zošit: `DoE_PLA_Roughness.ods`
+- Trénovacie údaje: `data/01_faktory_2na3_64.csv`
+- Graf hlavných efektov: `grafy/06_hlavne_efekty.png`
+- Graf interakcií: `grafy/06_interakcie.png`
+
 ### Zdroj údajov
 
-Aktepe, E., Ergün, U. (2026): *FDM 3D Printing Dataset: Printer Type, Materials, Process Parameters, and Tensile, Hardness and Roughness Test Results*. Mendeley Data, verzia 2. DOI: 10.17632/zd6td6svd6.2.
+Aktepe, E., Ergün, U. (2026): *FDM 3D Printing Dataset: Printer Type, Materials, Process Parameters, and Tensile, Hardness and Roughness Test Results*. Mendeley Data, verzia 2.
 
-Výpočty vychádzajú zo súboru `data/01_faktory_2na3_64.csv` v spoločnom GitHub repozitári. Grafy zobrazujú aritmetické priemery z publikovaných meraní.
+DOI: https://doi.org/10.17632/zd6td6svd6.2
