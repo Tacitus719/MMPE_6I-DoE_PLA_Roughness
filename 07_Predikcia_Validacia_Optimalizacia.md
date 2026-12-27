@@ -215,7 +215,7 @@ $$
 | SE(b₀) | 0,195027 |
 | R² kalibračnej regresie | **0,847168 = 84,72 %** |
 | Reziduálna smerodajná odchýlka | 0,786671 µm |
-| F(1;140) | 776,038133 |
+| F(1, 140) | 776,038133 |
 
 Hodnota **84,72 %** predstavuje index determinácie pomocnej kalibračnej regresie.
 
@@ -272,7 +272,7 @@ $$
 Kritická oblasť:
 
 $$
-W=(-\infty;-1{,}977054)\cup(1{,}977054;\infty)
+W=(-\infty,-1{,}977054)\cup(1{,}977054,\infty)
 $$
 
 **Porovnanie:**
@@ -300,7 +300,7 @@ $$
 95 % interval spoľahlivosti pre sklon:
 
 $$
-\beta_1\in(0{,}993559;1{,}145359)
+\beta_1\in(0{,}993559,1{,}145359)
 $$
 
 Interval obsahuje hodnotu 1.
@@ -352,7 +352,7 @@ $$
 Kritická oblasť:
 
 $$
-W=(-\infty;-1{,}977054)\cup(1{,}977054;\infty)
+W=(-\infty,-1{,}977054)\cup(1{,}977054,\infty)
 $$
 
 **Porovnanie:**
@@ -380,7 +380,7 @@ $$
 95 % interval spoľahlivosti:
 
 $$
-\beta_0\in(-0{,}602076;0{,}169081)
+\beta_0\in(-0{,}602076,0{,}169081)
 $$
 
 Interval obsahuje hodnotu 0.
