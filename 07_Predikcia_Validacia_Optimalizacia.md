@@ -2,38 +2,38 @@
 # Etapa 7: Predikcia, validácia a optimalizácia drsnosti (Body 18, 19 a 20)
 
 > **Predmet:** MMPVE 2026 – Semestrálna práca DOE  
-> **Experiment:** Faktoriálny plán 2³ pre parametre FDM tlače PLA+  
-> **Odozva:** Priemerná drsnosť povrchu Ra [µm]  
-> **Trénovacie údaje:** 64 pozorovaní vo faktoriálnych rohoch  
-> **Kontrolné údaje:** 142 odložených pozorovaní  
+> **Experiment:** Faktoriálny plán 2³ pre FDM tlač PLA+  
+> **Odozva:** Drsnosť povrchu Ra [µm]  
+> **Údaje pre model:** 64 pozorovaní  
+> **Kontrolné údaje:** 142 pozorovaní  
 > **Hladina významnosti:** α = 0,05  
-> **Podklad výpočtov:** `DoE_PLA_Roughness.ods`, hárky `2_MNS_Plny_a_Redukovany` a `7_Predikcia_Validacia_Opt`
+> **Výpočtový súbor:** `DoE_PLA_Roughness.ods`
 
-## Použitý regresný model
+## Regresný model použitý v tejto etape
 
-V celej etape používame **redukovaný hierarchický regresný model** zostavený v predchádzajúcich etapách, ktorý obsahuje hlavné efekty výšky vrstvy, hustoty výplne, rýchlosti tlače a interakciu výšky vrstvy s rýchlosťou tlače.
+Na predikciu a optimalizáciu sme použili redukovaný regresný model z predchádzajúcich častí práce.
 
-**Kódovaný model:**
+V modeli sme ponechali tri hlavné faktory a významnú interakciu medzi výškou vrstvy a rýchlosťou tlače.
+
+**Model v kódovaných jednotkách:**
 
 $$
-\hat R_a = 4{,}776645833 + 2{,}218177083\,t_1 + 0{,}191979167\,t_2 + 0{,}578666667\,t_3 + 0{,}252406250\,t_1t_3
+\hat R_a=4{,}776645833+2{,}218177083t_1+0{,}191979167t_2+0{,}578666667t_3+0{,}252406250t_1t_3
 $$
 
 **Model v pôvodných jednotkách:**
 
 $$
-\hat R_a = -0{,}164309028 + 15{,}871614583\,x_1 + 0{,}006399306\,x_2 + 0{,}003692708\,x_3 + 0{,}126203125\,x_1x_3
+\hat R_a=-0{,}164309028+15{,}871614583x_1+0{,}006399306x_2+0{,}003692708x_3+0{,}126203125x_1x_3
 $$
 
-kde:
+Použité označenia:
 
-- **x₁** – výška vrstvy v mm,
-- **x₂** – hustota výplne v %,
-- **x₃** – rýchlosť tlače v mm/s.
+- **x₁** – výška vrstvy v mm
+- **x₂** – hustota výplne v %
+- **x₃** – rýchlosť tlače v mm/s
 
-Pri výpočtoch v Calcu sa používajú nezaokrúhlené koeficienty.
-
-### Kódovanie faktorov
+Prevod na kódované hodnoty:
 
 $$
 t_1=\frac{x_1-0{,}20}{0{,}10}
@@ -49,181 +49,156 @@ $$
 
 ---
 
-## Bod 18 – Predikcia odozvy pri zvolených úrovniach faktorov (3 body)
+## Bod 18 – Predikcia drsnosti pri zvolených parametroch (3 body)
 
-### Teoretický základ
+### Výber parametrov
 
-Predikcia je hodnota, ktorú vypočíta odhadnutý regresný model pre konkrétne nastavenie parametrov tlače.
+Najprv sme si zvolili konkrétne nastavenie 3D tlače a pomocou regresného modelu sme vypočítali očakávanú drsnosť.
 
-**Nejde o nové meranie**, ale o odhad očakávanej drsnosti povrchu.
+Použili sme rovnaké parametre ako v kolegovom výpočtovom zošite.
 
-Zadanie vyžaduje overenie, že výpočet v kódovaných aj pôvodných jednotkách vedie k rovnakému výsledku.
-
-### Výber nastavenia podľa výpočtového zošita
-
-| Faktor | Pôvodná hodnota | Kódovaná hodnota |
+| Parameter | Zvolená hodnota | Kódovaná hodnota |
 |---|---:|---:|
-| Výška vrstvy x₁ | **0,15 mm** | −0,5 |
-| Hustota výplne x₂ | **40 %** | −0,333333 |
-| Rýchlosť tlače x₃ | **60 mm/s** | +0,5 |
+| Výška vrstvy | 0,15 mm | −0,5 |
+| Hustota výplne | 40 % | −0,333333 |
+| Rýchlosť tlače | 60 mm/s | +0,5 |
 
-Všetky zvolené hodnoty ležia v rámci skúmaných intervalov.
+Všetky hodnoty sú v skúmanom rozsahu, takže nejde o predikciu mimo hraníc nášho experimentu.
 
-Ide o predikciu pre vnútorné nastavenie experimentálneho priestoru.
+### Výpočet v kódovaných jednotkách
 
-### Výpočet podľa kódovaného modelu
-
-Použijeme rovnicu:
+Do regresnej rovnice dosadíme:
 
 $$
-\hat R_a = b_0+b_1t_1+b_2t_2+b_3t_3+b_{13}t_1t_3
+t_1=-0{,}5,\quad t_2=-\frac13,\quad t_3=0{,}5
 $$
 
-Po dosadení:
+Dostaneme:
 
 $$
 \begin{aligned}
-\hat R_a &= 4{,}776645833 + 2{,}218177083(-0{,}5)\\
+\hat R_a={}&4{,}776645833+2{,}218177083(-0{,}5)\\
 &+0{,}191979167(-1/3)+0{,}578666667(0{,}5)\\
 &+0{,}252406250(-0{,}5)(0{,}5)
 \end{aligned}
 $$
 
-**Výsledok:**
+Výsledná predikcia:
 
 $$
 \boxed{\hat R_a=3{,}829796\ \mu m}
 $$
 
-### Kontrola podľa modelu v pôvodných jednotkách
+### Kontrola v pôvodných jednotkách
 
-Použijeme rovnicu:
-
-$$
-\hat R_a=B_0+B_1x_1+B_2x_2+B_3x_3+B_{13}x_1x_3
-$$
-
-Po dosadení:
+Rovnaké nastavenie sme dosadili aj do modelu, ktorý používa mm, % a mm/s.
 
 $$
 \begin{aligned}
-\hat R_a &= -0{,}164309028+15{,}871614583(0{,}15)\\
+\hat R_a={}&-0{,}164309028+15{,}871614583(0{,}15)\\
 &+0{,}006399306(40)+0{,}003692708(60)\\
 &+0{,}126203125(0{,}15)(60)
 \end{aligned}
 $$
 
-**Výsledok:**
+Výsledok:
 
 $$
 \boxed{\hat R_a=3{,}829796\ \mu m}
 $$
 
-### Porovnanie výsledkov
+### Porovnanie
 
 | Spôsob výpočtu | Predikovaná drsnosť |
 |---|---:|
-| Kódovaný model | **3,829796 µm** |
-| Model v pôvodných jednotkách | **3,829796 µm** |
-| Absolútny rozdiel | **0 µm pri uvedenej presnosti** |
+| Kódovaný model | 3,829796 µm |
+| Model v pôvodných jednotkách | 3,829796 µm |
+| Rozdiel pri uvedenej presnosti | 0 µm |
 
-Oba výpočty sa zhodujú.
+Oba výsledky sú rovnaké. Tým sme si overili, že prepočet medzi kódovanými a pôvodnými jednotkami je správny.
 
-### Záver k bodu 18
+### Zhodnotenie bodu 18
 
-Pre výšku vrstvy **0,15 mm**, hustotu výplne **40 %** a rýchlosť tlače **60 mm/s** model predikuje drsnosť povrchu približne **3,83 µm**.
+Pri nastavení **0,15 mm / 40 % / 60 mm/s** očakávame podľa nášho regresného modelu drsnosť približne **3,83 µm**.
 
-Zhoda oboch výpočtov potvrdzuje správnosť transformácie regresnej rovnice medzi kódovanými a pôvodnými jednotkami.
+Táto hodnota je vypočítaná, nie nameraná. Preto sme sa v ďalšej časti venovali tomu, ako dobre model predpovedá skutočné údaje.
 
 > **Na obhajobu:**
 >
-> - **Čo sme zisťovali?** Odhad drsnosti povrchu pri konkrétnom nastavení parametrov 3D tlače.
-> - **Ako sme vypočítali predikciu?** Dosadili sme zvolené hodnoty faktorov do redukovanej regresnej rovnice.
-> - **Čo je kódovaný model?** Model, v ktorom sú faktory prevedené na bezrozmernú škálu. Dolná úroveň je −1, stredná 0 a horná +1.
-> - **Aký je rozdiel oproti nekódovanému modelu?** Nekódovaný model pracuje so skutočnými fyzikálnymi jednotkami, napríklad mm, % a mm/s.
-> - **Prečo sa oba výsledky zhodujú?** Ide o dve algebraické podoby tej istej regresnej rovnice.
-> - **Je hodnota 3,8298 µm skutočne nameraná?** Nie. Ide o predikovanú hodnotu, ktorej presnosť overujeme v ďalšom bode.
+> - **Čo sme počítali?** Odhad drsnosti pre vybrané nastavenie 3D tlače.
+> - **Prečo máme dva modely?** Jeden pracuje s kódovanými hodnotami a druhý so skutočnými jednotkami.
+> - **Prečo je výsledok rovnaký?** Ide o tú istú regresnú rovnicu zapísanú dvoma spôsobmi.
+> - **Čo znamená hodnota 3,8298 µm?** Je to očakávaná drsnosť podľa modelu, nie výsledok nového merania.
 >
-> **Hlavný výsledok:** Pri nastavení **0,15 mm / 40 % / 60 mm/s** je predikovaná drsnosť **Ra = 3,8298 µm**.
+> **Hlavný výsledok:** Pri parametroch **0,15 mm / 40 % / 60 mm/s** model predikuje **Ra = 3,8298 µm**.
 
 ---
 
-## Bod 19 – Štatistické overenie predikcie kontrolnými meraniami (3 body)
+## Bod 19 – Overenie modelu na kontrolných údajoch (3 body)
 
-### Teoretický základ
+### Ako sme postupovali
 
-Regresný model bol vytvorený zo **64 pozorovaní**.
+Regresný model sme vytvorili pomocou 64 pozorovaní. Aby sme ho nehodnotili iba na údajoch, z ktorých vznikol, použili sme ďalších **142 odložených pozorovaní**.
 
-Na overenie jeho predikčnej schopnosti sa použilo ďalších **142 odložených pozorovaní**, ktoré neboli použité pri výpočte regresných koeficientov.
+Pri každom z nich sme porovnali skutočnú drsnosť s hodnotou vypočítanou naším modelom.
 
-Kontrolné údaje sa nachádzajú v súbore:
+Kontrolné údaje sú uložené v súbore:
 
 `data/03_kontrolne_merania_142.csv`
 
-V hárku `7_Predikcia_Validacia_Opt` sú kontrolné merania uvedené v stĺpcoch J:R a predikcie v stĺpci S, v riadkoch 2 až 143.
+Vo výpočtovom zošite ich nájdeme v hárku `7_Predikcia_Validacia_Opt`.
 
-Pri každom pozorovaní porovnávame:
+Ide o údaje vyčlenené z pôvodného publikovaného datasetu, nie o nové merania, ktoré by sme sami vykonali na tlačiarni.
 
-- skutočne nameranú drsnosť y,
-- predikovanú drsnosť ŷ.
-
-**Poznámka:** Kontrolné údaje pochádzajú z rovnakého publikovaného datasetu, iba boli vyčlenené mimo trénovacieho súboru. Nie sú to merania nového, samostatne uskutočneného experimentu.
-
-Nastavenie z bodu 18 nie je priamo zastúpené medzi kontrolnými meraniami. Preto overujeme model na celom odloženom kontrolnom súbore.
-
-### Grafické porovnanie predikovaných a nameraných hodnôt
+### Grafické porovnanie
 
 ![Porovnanie predikovaných a nameraných hodnôt](./grafy/07_validacia_142_merani.png)
 
-Prerušovaná priamka predstavuje ideálnu zhodu:
+V grafe sme porovnali namerané a predikované hodnoty.
+
+Ideálnu zhodu predstavuje priamka:
 
 $$
 y=\hat y
 $$
 
-Čím bližšie sú body k tejto priamke, tým menšia je chyba predikcie.
+Ak by model predikoval úplne presne, všetky body by ležali na tejto priamke. V skutočnosti sa od nej odchyľujú, čo je pri reálnych údajoch očakávané.
 
-Plná priamka predstavuje pomocnú kalibračnú regresiu odhadnutú z kontrolných údajov.
+Aby sme zistili, či model vykazuje systematickú odchýlku, zostavili sme ešte pomocnú kalibračnú regresiu.
 
 ### Kalibračná regresia
 
-Na kontrolných údajoch zostavíme pomocnú regresiu:
+Použili sme rovnicu:
 
 $$
 y_i=\beta_0+\beta_1\hat y_i+\varepsilon_i
 $$
 
-Pri ideálne kalibrovanom modeli by malo platiť:
+Pri ideálnom nastavení by mal byť sklon rovný 1 a absolútny člen rovný 0.
 
-$$
-\beta_0=0,\qquad \beta_1=1
-$$
-
-Z funkcie LINEST v Calcu vychádza:
+Pomocou funkcie `LINEST` v Calcu sme dostali:
 
 $$
 \boxed{y=-0{,}216498+1{,}069459\hat y}
 $$
 
-### Výsledky kalibračnej regresie
+Vypočítané hodnoty:
 
 | Ukazovateľ | Hodnota |
 |---|---:|
-| Sklon b₁ | **1,069459** |
-| Absolútny člen b₀ | **−0,216498** |
-| SE(b₁) | 0,038390 |
-| SE(b₀) | 0,195027 |
-| R² kalibračnej regresie | **0,847168 = 84,72 %** |
+| Sklon b₁ | 1,069459 |
+| Absolútny člen b₀ | −0,216498 |
+| Smerodajná chyba sklonu | 0,038390 |
+| Smerodajná chyba absolútneho člena | 0,195027 |
+| R² kalibračnej regresie | 0,847168 |
 | Reziduálna smerodajná odchýlka | 0,786671 µm |
 | F(1, 140) | 776,038133 |
 
-Hodnota **84,72 %** predstavuje index determinácie pomocnej kalibračnej regresie.
+### Test sklonu regresnej priamky
 
-Nie je totožná s priamym validačným R² pôvodného modelu.
+Najprv sme overili, či sa sklon kalibračnej regresie významne odlišuje od hodnoty 1.
 
-### Test 1 – Je sklon kalibračnej regresie rovný 1?
-
-**Hypotézy:**
+Hypotézy:
 
 $$
 H_0:\beta_1=1
@@ -233,55 +208,25 @@ $$
 H_1:\beta_1\ne1
 $$
 
-Nulová hypotéza predpokladá, že sklon sa neodlišuje od ideálnej hodnoty.
-
-**Hladina významnosti:**
+Pri hladine významnosti α = 0,05 a 140 stupňoch voľnosti sme vypočítali:
 
 $$
-\alpha=0{,}05
-$$
-
-**Počet stupňov voľnosti:**
-
-$$
-df=n-2=142-2=140
-$$
-
-**Testovacia štatistika:**
-
-$$
-t_0=\frac{b_1-1}{SE(b_1)}
-$$
-
-Dosadenie:
-
-$$
-t_0=\frac{1{,}069459-1}{0{,}038390}
+t=\frac{1{,}069459-1}{0{,}038390}
 $$
 
 $$
-\boxed{t_0=1{,}809281}
+\boxed{t=1{,}809281}
 $$
 
-Kritická hodnota obojstranného testu:
+Kritická hodnota obojstranného testu je:
 
 $$
-t_{krit}=1{,}977054
+t_{\mathrm{krit}}=1{,}977054
 $$
 
-Kritická oblasť:
+Kritická oblasť leží mimo intervalu od −1,977054 do +1,977054.
 
-$$
-W=(-\infty,-1{,}977054)\cup(1{,}977054,\infty)
-$$
-
-**Porovnanie:**
-
-$$
-|1{,}809281|<1{,}977054
-$$
-
-Testovacia štatistika neleží v kritickej oblasti.
+Naša testovacia štatistika sa v nej nenachádza.
 
 **p-hodnota:**
 
@@ -289,33 +234,19 @@ $$
 p=0{,}072553
 $$
 
-Keďže:
+Keďže p je väčšie ako 0,05, **nulovú hypotézu nezamietame**.
 
-$$
-p>0{,}05
-$$
-
-**Nulovú hypotézu nezamietame.**
-
-95 % interval spoľahlivosti pre sklon:
-
-$$
-\beta_1\in(0{,}993559,1{,}145359)
-$$
-
-Interval obsahuje hodnotu 1.
-
-### Grafické riešenie testu sklonu
+Aj 95 % interval spoľahlivosti od **0,993559 do 1,145359** obsahuje hodnotu 1.
 
 ![Grafické riešenie t-testu sklonu](./grafy/07_ttest_sklon.png)
 
-**Záver testu 1:**
+**Výsledok:** Nepreukázali sme štatisticky významný rozdiel medzi skutočným sklonom a ideálnou hodnotou 1.
 
-Na hladine významnosti 0,05 sa nepreukázala štatisticky významná odchýlka sklonu kalibračnej regresie od ideálnej hodnoty 1.
+### Test absolútneho člena
 
-### Test 2 – Je absolútny člen kalibračnej regresie rovný 0?
+Ďalej sme skúmali, či sa absolútny člen významne odlišuje od nuly.
 
-**Hypotézy:**
+Hypotézy:
 
 $$
 H_0:\beta_0=0
@@ -325,43 +256,19 @@ $$
 H_1:\beta_0\ne0
 $$
 
-Nulová hypotéza predpokladá nulový absolútny člen kalibračnej regresie.
-
-**Testovacia štatistika:**
+Testovacia štatistika:
 
 $$
-t_0=\frac{b_0}{SE(b_0)}
-$$
-
-Dosadenie:
-
-$$
-t_0=\frac{-0{,}216498}{0{,}195027}
+t=\frac{-0{,}216498}{0{,}195027}
 $$
 
 $$
-\boxed{t_0=-1{,}110093}
+\boxed{t=-1{,}110093}
 $$
 
-Kritická hodnota:
+Kritická hodnota je opäť ±1,977054.
 
-$$
-t_{krit}=1{,}977054
-$$
-
-Kritická oblasť:
-
-$$
-W=(-\infty,-1{,}977054)\cup(1{,}977054,\infty)
-$$
-
-**Porovnanie:**
-
-$$
-|-1{,}110093|<1{,}977054
-$$
-
-Testovacia štatistika neleží v kritickej oblasti.
+Vypočítaná hodnota neleží v kritickej oblasti.
 
 **p-hodnota:**
 
@@ -369,300 +276,240 @@ $$
 p=0{,}268862
 $$
 
-Keďže:
+Aj v tomto prípade platí p > 0,05, preto **nulovú hypotézu nezamietame**.
 
-$$
-p>0{,}05
-$$
-
-**Nulovú hypotézu nezamietame.**
-
-95 % interval spoľahlivosti:
-
-$$
-\beta_0\in(-0{,}602076,0{,}169081)
-$$
-
-Interval obsahuje hodnotu 0.
-
-### Grafické riešenie testu absolútneho člena
+95 % interval spoľahlivosti je od **−0,602076 do 0,169081** a obsahuje nulu.
 
 ![Grafické riešenie t-testu absolútneho člena](./grafy/07_ttest_absolutny_clen.png)
 
-**Záver testu 2:**
+**Výsledok:** Nezistili sme štatisticky významný nenulový absolútny člen.
 
-Na hladine významnosti 0,05 sa nepreukázal štatisticky významný nenulový absolútny člen kalibračnej regresie.
+### Ako presne model predikuje
 
-### Priama presnosť predikcií
+Okrem štatistických testov sme vypočítali aj chyby medzi nameranými a predikovanými hodnotami.
 
-Na kontrolnom súbore vyhodnotíme aj priame chyby predikcie pôvodného modelu.
+Použili sme tri ukazovatele.
 
-**Priemerná absolútna chyba (MAE):**
-
-$$
-MAE=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat y_i|
-$$
-
-**Odmocnina strednej kvadratickej chyby (RMSE):**
+**MAE – Priemerná absolútna chyba**
 
 $$
-RMSE=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2}
+MAE=\frac1n\sum_{i=1}^{n}|y_i-\hat y_i|
 $$
 
-**Validačný index determinácie:**
+MAE hovorí, o koľko sa v priemere odlišuje predikcia od merania bez ohľadu na znamienko chyby.
+
+**RMSE – Odmocnina strednej kvadratickej chyby**
 
 $$
-R^2_{kontrola}=1-\frac{\sum_{i=1}^{n}(y_i-\hat y_i)^2}{\sum_{i=1}^{n}(y_i-\bar y)^2}
+RMSE=\sqrt{\frac1n\sum_{i=1}^{n}(y_i-\hat y_i)^2}
 $$
 
-### Výsledky kontroly predikcií
+RMSE viac zvýrazňuje väčšie predikčné chyby.
+
+**Validačný index determinácie**
+
+$$
+R^2_{\mathrm{kontrola}}=
+1-\frac{\sum_{i=1}^{n}(y_i-\hat y_i)^2}
+{\sum_{i=1}^{n}(y_i-\bar y)^2}
+$$
+
+### Výsledky validácie
 
 | Ukazovateľ | Hodnota |
 |---|---:|
-| Počet kontrolných pozorovaní | **142** |
+| Počet kontrolných pozorovaní | 142 |
 | MAE | **0,626438 µm** |
 | RMSE | **0,798591 µm** |
-| Priemerná chyba y − ŷ | **+0,115530 µm** |
+| Priemerná chyba y − ŷ | +0,115530 µm |
 | Priamy validačný R² | **0,840251 = 84,03 %** |
 
-### Interpretácia výsledkov
+Priemerná absolútna chyba bola približne **0,63 µm**. Model teda v priemere nepredikuje presne, ale na kontrolných údajoch dosahuje pomerne dobré výsledky.
 
-Priemerná absolútna chyba predikcie dosahuje približne **0,63 µm**.
+RMSE vyšlo približne **0,80 µm**.
 
-RMSE je približne **0,80 µm**, čo znamená, že jednotlivé predikcie sa od skutočných meraní odlišujú.
+Kladná priemerná chyba znamená, že náš model mal pri kontrolných údajoch miernu tendenciu drsnosť podhodnocovať.
 
-Kladná priemerná chyba znamená, že model v kontrolnom súbore drsnosť v priemere mierne podhodnocuje.
+Priamy validačný R² dosiahol **84,03 %**.
 
-Priamy validačný R² dosiahol približne **84,03 %**, čo naznačuje dobrú, ale nie dokonalú predikčnú schopnosť.
+V Calcu máme aj hodnotu **84,72 %**, ktorá však patrí pomocnej kalibračnej regresii. Nie je to rovnaký ukazovateľ ako priame validačné R² pôvodného modelu.
 
-**Rozdiel medzi dvoma hodnotami R²:**
+### Zhodnotenie bodu 19
 
-- **84,72 %** – index determinácie pomocnej kalibračnej regresie.
-- **84,03 %** – priamy validačný index pôvodného regresného modelu.
+Na základe oboch testov sme nezistili štatisticky významnú odchýlku kalibračného sklonu od 1 ani absolútneho člena od 0.
 
-Na posúdenie presnosti pôvodného modelu na kontrolných údajoch používame predovšetkým druhú hodnotu.
+To neznamená, že model predikuje bez chyby. Na kontrolných údajoch dosahuje RMSE približne 0,80 µm a priame validačné R² približne 84 %.
 
-### Záver k bodu 19
+Výsledky preto hodnotíme ako dobrú, ale nie dokonalú predikčnú schopnosť modelu.
 
-Na základe štatistických testov pri hladine významnosti α = 0,05 nezamietame hypotézy, že:
-
-- sklon kalibračnej regresie je rovný 1,
-- absolútny člen kalibračnej regresie je rovný 0.
-
-Nezistili sme teda štatisticky významnú odchýlku kalibračných parametrov od ich ideálnych hodnôt.
-
-To však nedokazuje úplnú zhodu predikcií a meraní.
-
-Priamy validačný index determinácie dosiahol približne **84,03 %** a RMSE približne **0,80 µm**.
+Treba tiež dodať, že kontrolné merania nepredstavujú priame overenie konkrétneho nastavenia z bodu 18. Ide o celkové overenie modelu na odloženej časti datasetu.
 
 > **Na obhajobu:**
 >
-> - **Prečo sme použili iné údaje než na vytvorenie regresie?** Aby sme model nehodnotili iba na údajoch, z ktorých boli vypočítané jeho koeficienty.
-> - **Koľko údajov sme použili?** Model vznikol zo 64 pozorovaní a validácia prebehla na ďalších 142 odložených pozorovaniach.
-> - **Čo znamená ideálny sklon 1 a absolútny člen 0?** Pri ideálne kalibrovanom modeli sa nameraná hodnota rovná predikovanej hodnote bez násobného alebo konštantného posunu.
-> - **Čo sme testovali?** Dve nulové hypotézy: β₁ = 1 a β₀ = 0.
-> - **Aké boli výsledky?** Pre sklon p = 0,0726 a pre absolútny člen p = 0,2689.
-> - **Aký bol záver testov?** Keďže obe p-hodnoty sú väčšie ako 0,05, nulové hypotézy nezamietame.
-> - **Dokazuje to dokonalú presnosť?** Nie. Znamená to iba, že sme nepreukázali štatisticky významnú odchýlku od ideálnych kalibračných parametrov.
-> - **Čo je MAE?** Priemerná absolútna chyba predikcie. Vyšla 0,6264 µm.
-> - **Čo je RMSE?** Odmocnina priemernej štvorcovej chyby, ktorá viac zvýrazňuje väčšie odchýlky. Vyšla 0,7986 µm.
-> - **Prečo máme dve rôzne hodnoty R²?** Hodnota 84,72 % patrí pomocnej kalibračnej regresii a 84,03 % priamemu hodnoteniu pôvodného modelu.
-> - **Sú kontrolné údaje nové fyzické merania?** Nie. Sú to odložené pozorovania z publikovaného datasetu.
+> - **Prečo sme použili 142 ďalších údajov?** Aby sme zistili, ako model funguje aj na pozorovaniach, z ktorých nebol vytvorený.
+> - **Čo sme testovali?** Či sa sklon kalibračnej regresie odlišuje od 1 a absolútny člen od 0.
+> - **Ako dopadli testy?** Pre sklon vyšlo p = 0,0726 a pre absolútny člen p = 0,2689. Ani jedna hodnota nie je menšia ako 0,05.
+> - **Znamená to, že model je bezchybný?** Nie. Testy len nepreukázali významný kalibračný posun.
+> - **Čo znamená MAE a RMSE?** Oba ukazovatele hodnotia chybu predikcie. RMSE pritom viac zvýrazňuje väčšie chyby.
+> - **Prečo máme dve hodnoty R²?** Hodnota 84,72 % patrí kalibračnej regresii. Hodnota 84,03 % hodnotí priamo náš pôvodný model na kontrolných údajoch.
 >
-> **Hlavný výsledok:** Model sme overili na **142 kontrolných pozorovaniach**. Testy nepreukázali štatisticky významný kalibračný posun. **MAE = 0,6264 µm**, **RMSE = 0,7986 µm** a **priamy validačný R² = 84,03 %**.
+> **Hlavný výsledok:** Na 142 kontrolných pozorovaniach sme dosiahli **MAE = 0,6264 µm**, **RMSE = 0,7986 µm** a **validačné R² = 84,03 %**.
 
 ---
 
-## Bod 20 – Nastavenie faktorov pre požadovanú odozvu (3 body)
+## Bod 20 – Hľadanie vhodného nastavenia parametrov (3 body)
 
-### Teoretický základ
+### Čo sme chceli dosiahnuť
 
-Optimalizácia hľadá kombináciu vstupných faktorov, pri ktorej regresný model predpovedá požadovanú hodnotu odozvy.
+V tejto časti sme využili regresnú rovnicu na výber parametrov tlače.
 
-V našom prípade sledujeme dva ciele:
+Zaujímali nás dva prípady. V prvom sme hľadali **čo najmenšiu drsnosť**. V druhom sme skúmali, ako nastaviť tlač, ak chceme dosiahnuť drsnosť približne **3 µm** pri vyššej rýchlosti.
 
-1. Minimalizovať predikovanú drsnosť povrchu.
-2. Dosiahnuť požadovanú drsnosť 3,0 µm pri vysokej rýchlosti tlače.
+Pri výpočtoch sme dodržali rozsahy faktorov použité v našom modeli.
 
-Pri optimalizácii používame regresný model v pôvodných jednotkách.
-
-### Skúmané intervaly faktorov
-
-| Faktor | Dolná hranica | Horná hranica |
+| Parameter | Minimum | Maximum |
 |---|---:|---:|
 | Výška vrstvy | 0,10 mm | 0,30 mm |
 | Hustota výplne | 20 % | 80 % |
 | Rýchlosť tlače | 30 mm/s | 70 mm/s |
 
-### Úloha A – Minimálna predikovaná drsnosť
+### A – Hľadanie minimálnej drsnosti
 
-Podľa regresného modelu bolo minimum dosiahnuté pri dolných hraniciach všetkých troch faktorov.
+Podľa nášho regresného modelu drsnosť v skúmanom rozsahu rastie so zvyšovaním všetkých troch faktorov.
 
-| Faktor | Optimálna hodnota |
+Preto sme najnižšiu predikovanú hodnotu dostali pri ich dolných hraniciach.
+
+| Parameter | Nastavenie |
 |---|---:|
 | Výška vrstvy | **0,10 mm** |
 | Hustota výplne | **20 %** |
 | Rýchlosť tlače | **30 mm/s** |
 
-Kontrolný výpočet:
+Kontrolný výpočet v pôvodných jednotkách:
 
 $$
 \begin{aligned}
-\hat R_a &= -0{,}164309028+15{,}871614583(0{,}10)\\
+\hat R_a={}&-0{,}164309028+15{,}871614583(0{,}10)\\
 &+0{,}006399306(20)+0{,}003692708(30)\\
 &+0{,}126203125(0{,}10)(30)
 \end{aligned}
 $$
 
-**Výsledok:**
+Výsledok:
 
 $$
-\boxed{\hat R_{a,min}=2{,}040229\ \mu m}
+\boxed{\hat R_{a,\min}=2{,}040229\ \mu m}
 $$
 
-### Interpretácia minima
+Z modelu nám teda vyšlo minimum približne **2,04 µm**.
 
-V našom regresnom modeli sa predikovaná drsnosť v skúmaných intervaloch zvyšuje so všetkými tromi faktormi.
+Je to najnižšia predikovaná hodnota v skúmanom priestore. Neznamená to, že na skutočnej tlačiarni vždy dosiahneme presne takúto drsnosť.
 
-Preto model dosahuje najnižšiu hodnotu drsnosti pri ich dolných hraniciach.
+### B – Dosiahnutie drsnosti 3 µm pri vyššej rýchlosti
 
-**Minimálna predikovaná drsnosť je približne 2,04 µm.**
-
-Ide o minimum regresného modelu v rámci skúmaného experimentálneho priestoru, nie o zaručenú najnižšiu drsnosť skutočnej tlačiarne.
-
-### Úloha B – Cieľová drsnosť 3,0 µm pri vysokej rýchlosti
-
-Predpokladajme, že chceme dosiahnuť:
+V druhom príklade sme si stanovili cieľ:
 
 $$
-R_{a,cieľ}=3{,}0\ \mu m
+R_{a,\mathrm{cieľ}}=3{,}0\ \mu m
 $$
 
-Pri rýchlosti tlače:
+Zvolili sme rýchlosť **70 mm/s** a hustotu výplne **20 %**.
 
-$$
-x_3=70\ \mathrm{mm/s}
-$$
+Z regresnej rovnice sme potom vypočítali potrebnú výšku vrstvy.
 
-A hustote výplne:
-
-$$
-x_2=20\%
-$$
-
-Potrebujeme vypočítať požadovanú výšku vrstvy x₁.
-
-Vychádzame z nekódovaného modelu:
+Pôvodný model:
 
 $$
 \hat R_a=B_0+B_1x_1+B_2x_2+B_3x_3+B_{13}x_1x_3
 $$
 
-Vyjadríme výšku vrstvy:
+Po úprave na výšku vrstvy:
 
 $$
-x_1=\frac{R_{a,cieľ}-B_0-B_2x_2-B_3x_3}{B_1+B_{13}x_3}
+x_1=
+\frac{R_{a,\mathrm{cieľ}}-B_0-B_2x_2-B_3x_3}
+{B_1+B_{13}x_3}
 $$
 
-Po dosadení:
+Dosadenie:
 
 $$
-x_1=\frac{3-(-0{,}164309028)-0{,}006399306(20)-0{,}003692708(70)}{15{,}871614583+0{,}126203125(70)}
+x_1=
+\frac{3-(-0{,}164309028)-0{,}006399306(20)-0{,}003692708(70)}
+{15{,}871614583+0{,}126203125(70)}
 $$
 
-**Výsledok:**
+Výsledok:
 
 $$
 \boxed{x_1=0{,}112436\ \mathrm{mm}}
 $$
 
-### Výsledné nastavenie pre cieľovú drsnosť
+### Navrhnuté nastavenie
 
-| Faktor | Vypočítané nastavenie |
+| Parameter | Hodnota |
 |---|---:|
 | Výška vrstvy | **0,112436 mm** |
 | Hustota výplne | **20 %** |
 | Rýchlosť tlače | **70 mm/s** |
 | Predikovaná drsnosť | **3,000000 µm** |
 
-### Interpretácia cieľového nastavenia
+Model nám teda ukazuje, že aj pri vyššej rýchlosti by sme mohli dosiahnuť drsnosť okolo 3 µm, ak použijeme dostatočne nízku výšku vrstvy.
 
-Regresný model naznačuje, že aj pri maximálnej uvažovanej rýchlosti 70 mm/s možno teoreticky dosiahnuť drsnosť približne 3,0 µm, ak sa zvolí dostatočne nízka výška vrstvy.
+Vypočítaná výška **0,112436 mm** je teoretická hodnota. Pri reálnej tlači by sme museli overiť, či ju tlačiareň umožňuje nastaviť, a výsledok následne zmerať.
 
-Vypočítaná výška vrstvy 0,112436 mm predstavuje teoretické nastavenie.
+### Zhodnotenie bodu 20
 
-Jeho praktickú realizovateľnosť treba overiť podľa možností konkrétnej 3D tlačiarne.
-
-### Záver k bodu 20
-
-Podľa použitého regresného modelu bola najnižšia predikovaná drsnosť:
-
-$$
-\boxed{R_{a,min}=2{,}040229\ \mu m}
-$$
-
-Pri nastavení:
+Najnižšiu predikovanú drsnosť sme získali pri nastavení:
 
 **0,10 mm / 20 % / 30 mm/s**
 
-Pre cieľovú drsnosť 3,0 µm pri vyššej rýchlosti tlače model navrhuje:
+Model pri tejto kombinácii predikuje:
 
-**0,112436 mm / 20 % / 70 mm/s**
+$$
+\boxed{R_{a,\min}=2{,}040229\ \mu m}
+$$
 
-Obidva výsledky sú výpočtovými predikciami a je potrebné ich overiť reálnym meraním.
+Pri cieľovej drsnosti **3 µm** a rýchlosti **70 mm/s** nám vyšla potrebná výška vrstvy približne **0,112436 mm**.
+
+Oba príklady ukazujú, že regresný model môžeme použiť nielen na predpovedanie výsledku, ale aj na výber vhodných parametrov tlače.
 
 > **Na obhajobu:**
 >
-> - **Čo je cieľ optimalizácie?** Nájsť také nastavenie faktorov, pri ktorom model predikuje minimálnu alebo požadovanú drsnosť povrchu.
-> - **Pri ktorých parametroch je minimálna drsnosť?** Pri výške vrstvy 0,10 mm, hustote výplne 20 % a rýchlosti 30 mm/s.
-> - **Aká je minimálna predikovaná drsnosť?** Približne 2,0402 µm.
-> - **Prečo minimum vyšlo na dolných hraniciach faktorov?** Pretože náš regresný model predikuje v skúmanom rozsahu rast drsnosti pri zvyšovaní každého z troch parametrov.
-> - **Ako sme našli nastavenie pre cieľovú drsnosť 3 µm?** Zvolili sme hustotu výplne 20 % a rýchlosť 70 mm/s. Potom sme z regresnej rovnice vyjadrili výšku vrstvy.
-> - **Prečo sme zvolili vysokú rýchlosť 70 mm/s?** Aby sme ukázali možnosť dosiahnutia požadovanej drsnosti aj pri preferencii rýchlejšej tlače.
-> - **Aká výška vrstvy vyšla pre cieľ 3 µm?** Približne 0,112436 mm.
-> - **Zaručuje model presne 3 µm na skutočnej tlačiarni?** Nie. Ide o predikciu, ktorú je potrebné experimentálne overiť.
+> - **Čo je optimalizácia?** Hľadanie nastavenia faktorov, pri ktorom model predikuje požadovaný výsledok.
+> - **Kedy nám vyšla najmenšia drsnosť?** Pri 0,10 mm, 20 % a 30 mm/s.
+> - **Aká je minimálna predikcia?** Približne 2,0402 µm.
+> - **Ako sme vypočítali výšku vrstvy pre cieľ 3 µm?** Zvolili sme hustotu a rýchlosť, potom sme z regresnej rovnice vyjadrili výšku vrstvy.
+> - **Prečo je dôležité výsledok overiť?** Regresný model predstavuje odhad. Reálna tlač môže mať odlišnú drsnosť.
 >
-> **Hlavný výsledok:** Najnižšiu predikovanú drsnosť **2,0402 µm** dosiahneme pri nastavení **0,10 mm / 20 % / 30 mm/s**. Pre cieľových **3,0 µm pri 70 mm/s** model navrhuje výšku vrstvy **0,112436 mm** a hustotu výplne **20 %**.
+> **Hlavný výsledok:** Minimum modelu je **2,0402 µm**. Pre cieľových **3 µm pri 70 mm/s** vyšla výška vrstvy **0,112436 mm** a hustota výplne **20 %**.
 
 ---
 
 ## Spoločný záver etapy 7
 
-### Bod 18 – Predikcia
+Pomocou regresného modelu sme najprv vypočítali drsnosť pri vybranom nastavení 3D tlače. Oba spôsoby výpočtu poskytli rovnaký výsledok **3,8298 µm**.
 
-Pri zvolených parametroch **0,15 mm / 40 % / 60 mm/s** vychádza predikovaná drsnosť **3,829796 µm**.
+Následne sme model overili na 142 kontrolných pozorovaniach. Dosiahli sme priame validačné R² približne **84,03 %** a RMSE **0,7986 µm**.
 
-Výpočty v kódovaných aj pôvodných jednotkách poskytli rovnaký výsledok.
+Nakoniec sme model využili na výber nastavenia s najnižšou predikovanou drsnosťou a na výpočet parametrov pre požadovanú hodnotu 3 µm.
 
-### Bod 19 – Validácia
+Výsledky sú užitočné pri plánovaní nastavenia tlače, no presnosť konkrétnej predikcie je potrebné potvrdiť skutočným meraním.
 
-Model sme overili na **142 odložených pozorovaniach**.
+### Poznámka k údajom
 
-Individuálne kalibračné testy nepreukázali štatisticky významné odchýlky od ideálnych parametrov.
+Kontrolné pozorovania boli vyčlenené z publikovaného datasetu. Nie sú to nové merania vykonané priamo pri nastavení z bodu 18.
 
-Priamy validačný R² dosiahol **84,03 %** a RMSE **0,7986 µm**.
-
-### Bod 20 – Optimalizácia
-
-Regresný model predikuje minimum **2,040229 µm** pri najnižších úrovniach faktorov.
-
-Pri požadovanej drsnosti **3,0 µm** a rýchlosti **70 mm/s** vychádza potrebná výška vrstvy približne **0,112436 mm**.
-
----
-
-### Poznámka k metodike
-
-Údaje pochádzajú z publikovaného súboru a pri rovnakých hodnotách troch skúmaných faktorov sa mohol meniť aj vzor výplne (*Infill Pattern*).
-
-Kontrolná časť preto predstavuje odložené pozorovania z publikovaného datasetu, nie nové nezávislé fyzické merania identického nastavenia z bodu 18.
-
-Závery o štatistickej významnosti a presnosti sú viazané na toto zjednodušenie a na predpoklady regresného modelu.
+Pri rovnakých hodnotách našich troch faktorov sa mohol meniť aj vzor výplne. Táto skutočnosť predstavuje obmedzenie pri interpretácii štatistických výsledkov.
 
 ### Použité súbory
 
-- Výpočtový zošit: `DoE_PLA_Roughness.ods`
-- Trénovacie údaje: `data/01_faktory_2na3_64.csv`
-- Kontrolné údaje: `data/03_kontrolne_merania_142.csv`
+- `DoE_PLA_Roughness.ods`
+- `data/01_faktory_2na3_64.csv`
+- `data/03_kontrolne_merania_142.csv`
+- `grafy/07_validacia_142_merani.png`
+- `grafy/07_ttest_sklon.png`
+- `grafy/07_ttest_absolutny_clen.png`
 
 ### Zdroj údajov
 
