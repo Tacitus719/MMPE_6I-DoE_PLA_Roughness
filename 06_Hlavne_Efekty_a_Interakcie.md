@@ -107,8 +107,9 @@ Toto hodnotenie vychádza z pozorovaných priemerov, pričom interakcie faktorov
 > - **Ktorý faktor má najväčší efekt?** Výška vrstvy A s efektom **+4,4364 µm**.
 > - **Ktorý faktor má najmenší efekt?** Hustota výplne B s efektom **+0,3840 µm**.
 > - **Ako interpretujeme graf?** Stúpajúca čiara znamená kladný efekt, klesajúca záporný efekt. Čím väčší rozdiel medzi koncovými hodnotami, tým väčší hlavný efekt.
-> - **Prečo platí E = 2b?** Pretože rozdiel kódovaných úrovní +1 a −1 je 2, preto je rozdiel predikovaných priemerov dvojnásobkom regresného koeficientu.
+> - **Prečo platí E = 2b?** Pretože rozdiel kódovaných úrovní +1 a −1 je 2, takže rozdiel predikovaných priemerov je dvojnásobkom regresného koeficientu.
 > - **Znamená veľký efekt automaticky štatistickú významnosť?** Nie. Veľkosť efektu vyjadruje zmenu priemernej odozvy, zatiaľ čo štatistická významnosť sa overuje samostatnými testami a p-hodnotami.
+> - **Je hustota výplne štatisticky významná?** V redukovanom modeli je jej p-hodnota približne 0,0237. Na hladine významnosti 0,05 je preto významná aj napriek najmenšiemu hlavnému efektu.
 > - **Aké nastavenie je vhodné na zníženie drsnosti?** Predovšetkým nižšia výška vrstvy a nižšia rýchlosť tlače.
 >
 > **Hlavný výsledok:** Najväčší hlavný efekt má **výška vrstvy (+4,4364 µm)**, nasleduje **rýchlosť tlače (+1,1573 µm)** a **hustota výplne (+0,3840 µm)**.
@@ -233,7 +234,7 @@ $$
 \boxed{\Delta_{\text{interakcia}} = 1{,}009625\ \mu m}
 $$
 
-Výsledok z regresného koeficientu sa zhoduje s rozdielom účinkov z tabuľky v rámci použitého zaokrúhlenia.
+Výsledky z tabuľky a regresného koeficientu sú si veľmi blízke. Malý rozdiel vyplýva z presnosti použitých medzivýsledkov.
 
 ### Interakcia B × C – Hustota výplne × Rýchlosť tlače
 
@@ -274,7 +275,7 @@ $$
 H_1: \beta_{ij} \ne 0
 $$
 
-Kde βᵢⱼ predstavuje skutočný regresný koeficient príslušnej interakcie.
+Koeficient βᵢⱼ predstavuje skutočný regresný koeficient príslušnej interakcie.
 
 **Hladina významnosti:**
 
